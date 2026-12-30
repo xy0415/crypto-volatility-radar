@@ -1,0 +1,923 @@
+{
+  "manifest": {
+    "universe": "currently live OKX USDT spot+perp, 24h spot quote turnover >= 250k, swap base turnover times last >= 500k, listed >18 days; equal rank stratified across quote turnover; as-of selection, survivorship caveat",
+    "observed_eligible": 116,
+    "selected": [
+      [
+        "BTC-USDT-SWAP",
+        194581490.56867397,
+        5728324358.556
+      ],
+      [
+        "HYPE-USDT-SWAP",
+        40995286.1923097,
+        276487053.47999996
+      ],
+      [
+        "DOGE-USDT-SWAP",
+        15563598.333636736,
+        116967083.21810001
+      ],
+      [
+        "UNI-USDT-SWAP",
+        6655290.454126278,
+        53072373.991000004
+      ],
+      [
+        "GRAM-USDT-SWAP",
+        5144583.2816037,
+        4336196.4032
+      ],
+      [
+        "ARB-USDT-SWAP",
+        3815244.132419637,
+        16281720.32625
+      ],
+      [
+        "BNB-USDT-SWAP",
+        3325432.26685545,
+        21458216.9436
+      ],
+      [
+        "WIF-USDT-SWAP",
+        3030692.7774768,
+        13933413.8724
+      ],
+      [
+        "LINK-USDT-SWAP",
+        2589256.252798729,
+        24227760.7684
+      ],
+      [
+        "PENGU-USDT-SWAP",
+        2113593.614278,
+        22769378.3214
+      ],
+      [
+        "XLM-USDT-SWAP",
+        1873309.1325789867,
+        5563945.474400001
+      ],
+      [
+        "RE-USDT-SWAP",
+        1616497.5985703,
+        1571424.3525
+      ],
+      [
+        "WLFI-USDT-SWAP",
+        1251178.10104602,
+        5703880.97408
+      ],
+      [
+        "AVAX-USDT-SWAP",
+        1136274.206595147,
+        10805032.881
+      ],
+      [
+        "MAGIC-USDT-SWAP",
+        947147.6385146666,
+        9271709.7564
+      ],
+      [
+        "ETC-USDT-SWAP",
+        805070.13801966,
+        3351135.9779999997
+      ],
+      [
+        "SHIB-USDT-SWAP",
+        710242.678218034,
+        4806934.487600001
+      ],
+      [
+        "PI-USDT-SWAP",
+        663724.4381038,
+        1308867.82152
+      ],
+      [
+        "MEME-USDT-SWAP",
+        590164.69892528,
+        5561120.5918000005
+      ],
+      [
+        "TIA-USDT-SWAP",
+        546929.54393836,
+        4275060.3774
+      ],
+      [
+        "DATA-USDT-SWAP",
+        496969.10136,
+        1011571.8450000001
+      ],
+      [
+        "KMNO-USDT-SWAP",
+        434263.561534,
+        3410361.5
+      ],
+      [
+        "BERA-USDT-SWAP",
+        411952.91668145,
+        1841427.834246
+      ],
+      [
+        "JUP-USDT-SWAP",
+        359722.7711412,
+        1634154.6
+      ],
+      [
+        "SENT-USDT-SWAP",
+        354641.483966,
+        1960042.384
+      ],
+      [
+        "POL-USDT-SWAP",
+        338553.5842445,
+        1778699.1568
+      ],
+      [
+        "MEGA-USDT-SWAP",
+        317229.6285685,
+        1843731.1565999999
+      ],
+      [
+        "RAY-USDT-SWAP",
+        298235.5711920232,
+        1602739.8669
+      ],
+      [
+        "BIGTIME-USDT-SWAP",
+        288684.69798691,
+        2331681.31344
+      ],
+      [
+        "RESOLV-USDT-SWAP",
+        258456.0028896,
+        1111949.2773
+      ]
+    ],
+    "end_ms": 1798646400000,
+    "days": 14,
+    "frequency": "15m",
+    "source": "OKX public history-candles; confirmed bars only"
+  },
+  "coverage": [
+    {
+      "s": "BTC-USDT-SWAP",
+      "bars": 1343,
+      "error": null
+    },
+    {
+      "s": "HYPE-USDT-SWAP",
+      "bars": 1343,
+      "error": null
+    },
+    {
+      "s": "DOGE-USDT-SWAP",
+      "bars": 1343,
+      "error": null
+    },
+    {
+      "s": "UNI-USDT-SWAP",
+      "bars": 1343,
+      "error": null
+    },
+    {
+      "s": "GRAM-USDT-SWAP",
+      "bars": 1343,
+      "error": null
+    },
+    {
+      "s": "ARB-USDT-SWAP",
+      "bars": 1343,
+      "error": null
+    },
+    {
+      "s": "BNB-USDT-SWAP",
+      "bars": 1343,
+      "error": null
+    },
+    {
+      "s": "WIF-USDT-SWAP",
+      "bars": 1343,
+      "error": null
+    },
+    {
+      "s": "LINK-USDT-SWAP",
+      "bars": 1343,
+      "error": null
+    },
+    {
+      "s": "PENGU-USDT-SWAP",
+      "bars": 1343,
+      "error": null
+    },
+    {
+      "s": "XLM-USDT-SWAP",
+      "bars": 1343,
+      "error": null
+    },
+    {
+      "s": "RE-USDT-SWAP",
+      "bars": 1343,
+      "error": null
+    },
+    {
+      "s": "WLFI-USDT-SWAP",
+      "bars": 1343,
+      "error": null
+    },
+    {
+      "s": "AVAX-USDT-SWAP",
+      "bars": 1343,
+      "error": null
+    },
+    {
+      "s": "MAGIC-USDT-SWAP",
+      "bars": 1343,
+      "error": null
+    },
+    {
+      "s": "ETC-USDT-SWAP",
+      "bars": 1343,
+      "error": null
+    },
+    {
+      "s": "SHIB-USDT-SWAP",
+      "bars": 1343,
+      "error": null
+    },
+    {
+      "s": "PI-USDT-SWAP",
+      "bars": 1343,
+      "error": null
+    },
+    {
+      "s": "MEME-USDT-SWAP",
+      "bars": 1343,
+      "error": null
+    },
+    {
+      "s": "TIA-USDT-SWAP",
+      "bars": 1343,
+      "error": null
+    },
+    {
+      "s": "DATA-USDT-SWAP",
+      "bars": 1343,
+      "error": null
+    },
+    {
+      "s": "KMNO-USDT-SWAP",
+      "bars": 1343,
+      "error": null
+    },
+    {
+      "s": "BERA-USDT-SWAP",
+      "bars": 1343,
+      "error": null
+    },
+    {
+      "s": "JUP-USDT-SWAP",
+      "bars": 1343,
+      "error": null
+    },
+    {
+      "s": "SENT-USDT-SWAP",
+      "bars": 1343,
+      "error": null
+    },
+    {
+      "s": "POL-USDT-SWAP",
+      "bars": 1343,
+      "error": null
+    },
+    {
+      "s": "MEGA-USDT-SWAP",
+      "bars": 1343,
+      "error": null
+    },
+    {
+      "s": "RAY-USDT-SWAP",
+      "bars": 1343,
+      "error": null
+    },
+    {
+      "s": "BIGTIME-USDT-SWAP",
+      "bars": 1343,
+      "error": null
+    },
+    {
+      "s": "RESOLV-USDT-SWAP",
+      "bars": 1343,
+      "error": null
+    }
+  ],
+  "split": 1798041600000,
+  "diagnostics": {
+    "topTwo": [
+      "BIGTIME-USDT-SWAP",
+      "PENGU-USDT-SWAP"
+    ],
+    "topTwoHits": 14,
+    "withoutTop": {
+      "n": 216,
+      "hits": 6,
+      "precision": 0.027777777777777776,
+      "recall": 0.125,
+      "base": 0.0026814144461203286,
+      "dirN": 177,
+      "dirCorrect": 3,
+      "dirPrecision": 0.01694915254237288
+    },
+    "nonOverlap": {
+      "n": 196,
+      "hits": 7
+    },
+    "earlyNonOverlap": {
+      "n": 188,
+      "hits": 4
+    },
+    "direction": {
+      "n": 197,
+      "correct": 10
+    }
+  },
+  "firstSamples": 16559,
+  "secondSamples": 19227,
+  "results": [
+    {
+      "name": "所有樣本",
+      "first": {
+        "n": 16559,
+        "hits": 152,
+        "precision": 0.00917929826680355,
+        "recall": 1,
+        "base": 0.00917929826680355,
+        "dirN": 1256,
+        "dirCorrect": 9,
+        "dirPrecision": 0.007165605095541401
+      },
+      "second": {
+        "n": 19227,
+        "hits": 75,
+        "precision": 0.003900764549851771,
+        "recall": 1,
+        "base": 0.003900764549851771,
+        "dirN": 1496,
+        "dirCorrect": 14,
+        "dirPrecision": 0.009358288770053475
+      }
+    },
+    {
+      "name": "成交量異常 ≥2倍",
+      "first": {
+        "n": 3324,
+        "hits": 79,
+        "precision": 0.023766546329723224,
+        "recall": 0.5197368421052632,
+        "base": 0.00917929826680355,
+        "dirN": 600,
+        "dirCorrect": 5,
+        "dirPrecision": 0.008333333333333333
+      },
+      "second": {
+        "n": 4082,
+        "hits": 50,
+        "precision": 0.01224889759921607,
+        "recall": 0.6666666666666666,
+        "base": 0.003900764549851771,
+        "dirN": 791,
+        "dirCorrect": 11,
+        "dirPrecision": 0.01390644753476612
+      }
+    },
+    {
+      "name": "成交量異常 ≥3倍",
+      "first": {
+        "n": 1795,
+        "hits": 72,
+        "precision": 0.04011142061281337,
+        "recall": 0.47368421052631576,
+        "base": 0.00917929826680355,
+        "dirN": 403,
+        "dirCorrect": 5,
+        "dirPrecision": 0.01240694789081886
+      },
+      "second": {
+        "n": 2242,
+        "hits": 43,
+        "precision": 0.0191793041926851,
+        "recall": 0.5733333333333334,
+        "base": 0.003900764549851771,
+        "dirN": 522,
+        "dirCorrect": 11,
+        "dirPrecision": 0.0210727969348659
+      }
+    },
+    {
+      "name": "單根振幅擴張 ≥2倍",
+      "first": {
+        "n": 1867,
+        "hits": 55,
+        "precision": 0.02945902517407606,
+        "recall": 0.3618421052631579,
+        "base": 0.00917929826680355,
+        "dirN": 447,
+        "dirCorrect": 4,
+        "dirPrecision": 0.008948545861297539
+      },
+      "second": {
+        "n": 1892,
+        "hits": 37,
+        "precision": 0.019556025369978858,
+        "recall": 0.49333333333333335,
+        "base": 0.003900764549851771,
+        "dirN": 505,
+        "dirCorrect": 10,
+        "dirPrecision": 0.019801980198019802
+      }
+    },
+    {
+      "name": "壓縮 ≤0.65＋量增 ≥1.8倍",
+      "first": {
+        "n": 124,
+        "hits": 0,
+        "precision": 0,
+        "recall": 0,
+        "base": 0.00917929826680355,
+        "dirN": 30,
+        "dirCorrect": 0,
+        "dirPrecision": 0
+      },
+      "second": {
+        "n": 167,
+        "hits": 0,
+        "precision": 0,
+        "recall": 0,
+        "base": 0.003900764549851771,
+        "dirN": 40,
+        "dirCorrect": 0,
+        "dirPrecision": 0
+      }
+    },
+    {
+      "name": "方向突破",
+      "first": {
+        "n": 1256,
+        "hits": 22,
+        "precision": 0.01751592356687898,
+        "recall": 0.14473684210526316,
+        "base": 0.00917929826680355,
+        "dirN": 1256,
+        "dirCorrect": 9,
+        "dirPrecision": 0.007165605095541401
+      },
+      "second": {
+        "n": 1496,
+        "hits": 22,
+        "precision": 0.014705882352941176,
+        "recall": 0.29333333333333333,
+        "base": 0.003900764549851771,
+        "dirN": 1496,
+        "dirCorrect": 14,
+        "dirPrecision": 0.009358288770053475
+      }
+    },
+    {
+      "name": "相對BTC偏離 ≥2%",
+      "first": {
+        "n": 409,
+        "hits": 69,
+        "precision": 0.1687041564792176,
+        "recall": 0.45394736842105265,
+        "base": 0.00917929826680355,
+        "dirN": 107,
+        "dirCorrect": 4,
+        "dirPrecision": 0.037383177570093455
+      },
+      "second": {
+        "n": 405,
+        "hits": 32,
+        "precision": 0.07901234567901234,
+        "recall": 0.4266666666666667,
+        "base": 0.003900764549851771,
+        "dirN": 147,
+        "dirCorrect": 9,
+        "dirPrecision": 0.061224489795918366
+      }
+    },
+    {
+      "name": "總分 ≥50",
+      "first": {
+        "n": 530,
+        "hits": 40,
+        "precision": 0.07547169811320754,
+        "recall": 0.2631578947368421,
+        "base": 0.00917929826680355,
+        "dirN": 269,
+        "dirCorrect": 4,
+        "dirPrecision": 0.01486988847583643
+      },
+      "second": {
+        "n": 506,
+        "hits": 27,
+        "precision": 0.0533596837944664,
+        "recall": 0.36,
+        "base": 0.003900764549851771,
+        "dirN": 320,
+        "dirCorrect": 10,
+        "dirPrecision": 0.03125
+      }
+    },
+    {
+      "name": "總分 ≥60（預設）",
+      "first": {
+        "n": 248,
+        "hits": 28,
+        "precision": 0.11290322580645161,
+        "recall": 0.18421052631578946,
+        "base": 0.00917929826680355,
+        "dirN": 152,
+        "dirCorrect": 2,
+        "dirPrecision": 0.013157894736842105
+      },
+      "second": {
+        "n": 252,
+        "hits": 20,
+        "precision": 0.07936507936507936,
+        "recall": 0.26666666666666666,
+        "base": 0.003900764549851771,
+        "dirN": 197,
+        "dirCorrect": 10,
+        "dirPrecision": 0.050761421319796954
+      }
+    },
+    {
+      "name": "總分 ≥70",
+      "first": {
+        "n": 85,
+        "hits": 7,
+        "precision": 0.08235294117647059,
+        "recall": 0.046052631578947366,
+        "base": 0.00917929826680355,
+        "dirN": 75,
+        "dirCorrect": 2,
+        "dirPrecision": 0.02666666666666667
+      },
+      "second": {
+        "n": 123,
+        "hits": 10,
+        "precision": 0.08130081300813008,
+        "recall": 0.13333333333333333,
+        "base": 0.003900764549851771,
+        "dirN": 116,
+        "dirCorrect": 6,
+        "dirPrecision": 0.05172413793103448
+      }
+    },
+    {
+      "name": "總分≥60且尚未大幅移動",
+      "first": {
+        "n": 219,
+        "hits": 12,
+        "precision": 0.0547945205479452,
+        "recall": 0.07894736842105263,
+        "base": 0.00917929826680355,
+        "dirN": 140,
+        "dirCorrect": 1,
+        "dirPrecision": 0.007142857142857143
+      },
+      "second": {
+        "n": 224,
+        "hits": 8,
+        "precision": 0.03571428571428571,
+        "recall": 0.10666666666666667,
+        "base": 0.003900764549851771,
+        "dirN": 186,
+        "dirCorrect": 5,
+        "dirPrecision": 0.026881720430107527
+      }
+    }
+  ],
+  "perCoin": [
+    {
+      "symbol": "HYPE-USDT-SWAP",
+      "n": 9,
+      "hits": 0,
+      "precision": 0,
+      "recall": 0,
+      "base": 0.004524886877828055,
+      "dirN": 6,
+      "dirCorrect": 0,
+      "dirPrecision": 0
+    },
+    {
+      "symbol": "DOGE-USDT-SWAP",
+      "n": 8,
+      "hits": 0,
+      "precision": 0,
+      "recall": null,
+      "base": 0,
+      "dirN": 6,
+      "dirCorrect": 0,
+      "dirPrecision": 0
+    },
+    {
+      "symbol": "UNI-USDT-SWAP",
+      "n": 7,
+      "hits": 0,
+      "precision": 0,
+      "recall": null,
+      "base": 0,
+      "dirN": 7,
+      "dirCorrect": 0,
+      "dirPrecision": 0
+    },
+    {
+      "symbol": "GRAM-USDT-SWAP",
+      "n": 7,
+      "hits": 0,
+      "precision": 0,
+      "recall": null,
+      "base": 0,
+      "dirN": 6,
+      "dirCorrect": 0,
+      "dirPrecision": 0
+    },
+    {
+      "symbol": "ARB-USDT-SWAP",
+      "n": 5,
+      "hits": 0,
+      "precision": 0,
+      "recall": null,
+      "base": 0,
+      "dirN": 5,
+      "dirCorrect": 0,
+      "dirPrecision": 0
+    },
+    {
+      "symbol": "BNB-USDT-SWAP",
+      "n": 4,
+      "hits": 0,
+      "precision": 0,
+      "recall": null,
+      "base": 0,
+      "dirN": 1,
+      "dirCorrect": 0,
+      "dirPrecision": 0
+    },
+    {
+      "symbol": "WIF-USDT-SWAP",
+      "n": 7,
+      "hits": 0,
+      "precision": 0,
+      "recall": null,
+      "base": 0,
+      "dirN": 7,
+      "dirCorrect": 0,
+      "dirPrecision": 0
+    },
+    {
+      "symbol": "LINK-USDT-SWAP",
+      "n": 7,
+      "hits": 0,
+      "precision": 0,
+      "recall": null,
+      "base": 0,
+      "dirN": 6,
+      "dirCorrect": 0,
+      "dirPrecision": 0
+    },
+    {
+      "symbol": "PENGU-USDT-SWAP",
+      "n": 16,
+      "hits": 5,
+      "precision": 0.3125,
+      "recall": 0.8333333333333334,
+      "base": 0.00904977375565611,
+      "dirN": 10,
+      "dirCorrect": 1,
+      "dirPrecision": 0.1
+    },
+    {
+      "symbol": "XLM-USDT-SWAP",
+      "n": 7,
+      "hits": 0,
+      "precision": 0,
+      "recall": null,
+      "base": 0,
+      "dirN": 6,
+      "dirCorrect": 0,
+      "dirPrecision": 0
+    },
+    {
+      "symbol": "RE-USDT-SWAP",
+      "n": 3,
+      "hits": 0,
+      "precision": 0,
+      "recall": null,
+      "base": 0,
+      "dirN": 3,
+      "dirCorrect": 0,
+      "dirPrecision": 0
+    },
+    {
+      "symbol": "WLFI-USDT-SWAP",
+      "n": 4,
+      "hits": 0,
+      "precision": 0,
+      "recall": null,
+      "base": 0,
+      "dirN": 4,
+      "dirCorrect": 0,
+      "dirPrecision": 0
+    },
+    {
+      "symbol": "AVAX-USDT-SWAP",
+      "n": 5,
+      "hits": 0,
+      "precision": 0,
+      "recall": null,
+      "base": 0,
+      "dirN": 2,
+      "dirCorrect": 0,
+      "dirPrecision": 0
+    },
+    {
+      "symbol": "MAGIC-USDT-SWAP",
+      "n": 12,
+      "hits": 1,
+      "precision": 0.08333333333333333,
+      "recall": 0.25,
+      "base": 0.006033182503770739,
+      "dirN": 11,
+      "dirCorrect": 0,
+      "dirPrecision": 0
+    },
+    {
+      "symbol": "ETC-USDT-SWAP",
+      "n": 5,
+      "hits": 0,
+      "precision": 0,
+      "recall": null,
+      "base": 0,
+      "dirN": 3,
+      "dirCorrect": 0,
+      "dirPrecision": 0
+    },
+    {
+      "symbol": "SHIB-USDT-SWAP",
+      "n": 6,
+      "hits": 0,
+      "precision": 0,
+      "recall": null,
+      "base": 0,
+      "dirN": 3,
+      "dirCorrect": 0,
+      "dirPrecision": 0
+    },
+    {
+      "symbol": "PI-USDT-SWAP",
+      "n": 11,
+      "hits": 0,
+      "precision": 0,
+      "recall": 0,
+      "base": 0.0015082956259426848,
+      "dirN": 10,
+      "dirCorrect": 0,
+      "dirPrecision": 0
+    },
+    {
+      "symbol": "MEME-USDT-SWAP",
+      "n": 14,
+      "hits": 3,
+      "precision": 0.21428571428571427,
+      "recall": 0.3,
+      "base": 0.015082956259426848,
+      "dirN": 13,
+      "dirCorrect": 2,
+      "dirPrecision": 0.15384615384615385
+    },
+    {
+      "symbol": "TIA-USDT-SWAP",
+      "n": 7,
+      "hits": 0,
+      "precision": 0,
+      "recall": null,
+      "base": 0,
+      "dirN": 6,
+      "dirCorrect": 0,
+      "dirPrecision": 0
+    },
+    {
+      "symbol": "DATA-USDT-SWAP",
+      "n": 9,
+      "hits": 0,
+      "precision": 0,
+      "recall": null,
+      "base": 0,
+      "dirN": 8,
+      "dirCorrect": 0,
+      "dirPrecision": 0
+    },
+    {
+      "symbol": "KMNO-USDT-SWAP",
+      "n": 22,
+      "hits": 2,
+      "precision": 0.09090909090909091,
+      "recall": 0.13333333333333333,
+      "base": 0.02262443438914027,
+      "dirN": 18,
+      "dirCorrect": 1,
+      "dirPrecision": 0.05555555555555555
+    },
+    {
+      "symbol": "BERA-USDT-SWAP",
+      "n": 4,
+      "hits": 0,
+      "precision": 0,
+      "recall": null,
+      "base": 0,
+      "dirN": 3,
+      "dirCorrect": 0,
+      "dirPrecision": 0
+    },
+    {
+      "symbol": "JUP-USDT-SWAP",
+      "n": 7,
+      "hits": 0,
+      "precision": 0,
+      "recall": null,
+      "base": 0,
+      "dirN": 5,
+      "dirCorrect": 0,
+      "dirPrecision": 0
+    },
+    {
+      "symbol": "SENT-USDT-SWAP",
+      "n": 14,
+      "hits": 0,
+      "precision": 0,
+      "recall": 0,
+      "base": 0.007541478129713424,
+      "dirN": 11,
+      "dirCorrect": 0,
+      "dirPrecision": 0
+    },
+    {
+      "symbol": "POL-USDT-SWAP",
+      "n": 3,
+      "hits": 0,
+      "precision": 0,
+      "recall": null,
+      "base": 0,
+      "dirN": 2,
+      "dirCorrect": 0,
+      "dirPrecision": 0
+    },
+    {
+      "symbol": "MEGA-USDT-SWAP",
+      "n": 13,
+      "hits": 0,
+      "precision": 0,
+      "recall": 0,
+      "base": 0.006033182503770739,
+      "dirN": 10,
+      "dirCorrect": 0,
+      "dirPrecision": 0
+    },
+    {
+      "symbol": "RAY-USDT-SWAP",
+      "n": 3,
+      "hits": 0,
+      "precision": 0,
+      "recall": null,
+      "base": 0,
+      "dirN": 3,
+      "dirCorrect": 0,
+      "dirPrecision": 0
+    },
+    {
+      "symbol": "BIGTIME-USDT-SWAP",
+      "n": 20,
+      "hits": 9,
+      "precision": 0.45,
+      "recall": 0.42857142857142855,
+      "base": 0.03167420814479638,
+      "dirN": 10,
+      "dirCorrect": 6,
+      "dirPrecision": 0.6
+    },
+    {
+      "symbol": "RESOLV-USDT-SWAP",
+      "n": 13,
+      "hits": 0,
+      "precision": 0,
+      "recall": 0,
+      "base": 0.00904977375565611,
+      "dirN": 12,
+      "dirCorrect": 0,
+      "dirPrecision": 0
+    }
+  ],
+  "definition": "15m complete candles; event from next bar open to next 4 bars high/low absolute >=5%; chronological split, purge ±4 bars; overlapping observations, not independent; rules fixed before results; not strategy PnL."
+}
