@@ -2,7 +2,7 @@ import {ambush} from './ambush.mjs';
 import {STEP} from './model.mjs';
 import {evidence} from './flow.mjs';
 export const WINDOWS=[['1h',4,5],['4h',16,10],['24h',96,20]];
-export const GROUPS=['early','capital','burst','volume','mover','matched','cap_volume','cap_mover','cap_matched','ambush_long','ambush_short'];
+export const GROUPS=['early','capital','burst','volume','mover','matched','cap_volume','cap_mover','cap_matched','ambush_long','ambush_short','ambush_v6_long','ambush_v6_short','compression','compression_match','trigger_up','trigger_down'];
 export const MAX_RECORDS=5000;
 export const KEY='radar-prospective-v4';
 const DAY=96*STEP;
@@ -60,7 +60,10 @@ export function freeze(ledger,rows,now,target){
  for(const rs of grouped.values()){
   const picks=new Map();
   const add=(r,g)=>{if(already(last,r,g,entry))return false;const id=identity(r);if(!picks.has(id))picks.set(id,{r,groups:[]});const x=picks.get(id);if(x.groups.includes(g))return false;x.groups.push(g);last.set(id+':'+g,entry);return true};
-  for(const r of rs){const a=ambush(r);if(a.long>=60)add(r,'ambush_long');if(a.short>=60)add(r,'ambush_short')}
+  for(const r of rs){const a=ambush(r);if(a.long>=60)add(r,a.model==='V6'?'ambush_v6_long':'ambush_long');if(a.short>=60)add(r,a.model==='V6'?'ambush_v6_short':'ambush_short')}
+  const compressed=rs.filter(r=>r.technical?.streak>0&&!already(last,r,'compression',entry));for(const r of compressed)add(r,'compression');
+  for(const r of rs){const t=r.technical;if(t?.breakout&&t.atrDistance>=.5&&t.rvol>=1.5&&t.atrRatio>=1.2)add(r,t.breakout===1?'trigger_up':'trigger_down')}
+  for(const r of compressed){const v=evidence(r).volatility;if(!(v>0))continue;const options=rs.filter(c=>c.technical&&c.technical.bbwRank!==null&&c.technical.streak===0&&!already(last,c,'compression_match',entry)).map(c=>({c,d:Math.abs(Math.log(evidence(c).volatility/v))})).filter(x=>Number.isFinite(x.d)&&x.d<=Math.log(1.5)).sort((a,b)=>a.d-b.d||a.c.id.localeCompare(b.c.id));if(options.length)add(options[0].c,'compression_match')}
   const early=rs.filter(r=>r.early&&r.buildup>=60&&!already(last,r,'early',entry));
   for(const r of early)add(r,'early');
   const capital=rs.filter(r=>evidence(r).accumulation===true&&!already(last,r,'capital',entry));for(const r of capital)add(r,'capital');for(const r of rs)if(r.burst>=60)add(r,'burst');
@@ -104,6 +107,6 @@ export function summarize(ledger,venue,label){
   const done=all.filter(r=>r.outcomes[label]?.state==='done');
   const up=done.filter(r=>r.outcomes[label].upHit).length,down=done.filter(r=>r.outcomes[label].downHit).length,hit=done.filter(r=>r.outcomes[label].upHit||r.outcomes[label].downHit).length;
   const missing=all.filter(r=>r.outcomes[label]?.state==='missing').length;
-  return {g,n:all.length,done:done.length,up,down,hit:g==='ambush_long'?up:g==='ambush_short'?down:hit,missing,pending:all.length-done.length-missing};
+  return {g,n:all.length,done:done.length,up,down,hit:['ambush_long','ambush_v6_long','trigger_up'].includes(g)?up:['ambush_short','ambush_v6_short','trigger_down'].includes(g)?down:hit,missing,pending:all.length-done.length-missing};
  });
 }

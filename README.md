@@ -36,3 +36,15 @@ GitHub Pages：<https://xy0415.github.io/crypto-volatility-radar/>。
 - Ambush ranking is exploratory: 65% buildup, 25% OI expansion, 10% trade activity for readiness; 45% spot, 40% futures, 15% price direction. Weighted multi-window flow; directional readiness scaled by pressure, funding/crowding/spread penalties. Missing coverage caps scores; early gate excludes already moved assets. Not calibrated probabilities. Existing score/ledger preserved.
 
 V5 live preview validation on 2026-12-31: Binance 250/250, 250 OI and 249 aligned spot, 25.7s cold; same closed candle 0.3s; OKX 126/126 12.5s. Timing is environment dependent. Previous global 190ms gate implied at least ~95s for 500 Binance per-symbol requests, excluding other overhead. No actual old timing measurement. Tests 21; responsive page 320/390/1440 checked.
+
+## V6 data depth
+- Same-window full-universe price/volume/relative/volatility, trade counts/VWAP on Binance, extended OI history to 24h, global account ratio (public endpoint), mark/index premium and market size context. Funding interval fallback only when adjusted-info response succeeded and next settlement matches standard 8h schedule.
+- On selection load native visible spot/futures books, quote notional within 0.5/1% bands (lower bound if truncated), 1k/10k U base-quantity sweep relative to mid and funding settlement history. No post-scan snapshot in historical scores. OKX contract conversion only for verified linear base unit with multiplier 1.
+- V6 adds conservative prior-move cap and crowding/basis penalties, not fitted; V5 and V6 prospective groups distinct. API docs: https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data ; https://www.okx.com/docs-v5/en/ ; https://www.binance.com/en/support/faq/detail/360033525031 .
+
+### User research audit
+- Incorporate BBW rank, SMA ATR14/50, NR7, relative volume and simplified squeeze on all 15m rows (short samples); per-coin daily confirmed bars, 7d realized funding and 4h OI history (max 30 days) on detail. No price-direction claim from compression. Background: Alternative.me attribution, DefiLlama dated USD-pegged circulating supply, Kraken USD book-mid received snapshots. No background into scores.
+- Tokenomist API paid/trial; only verified public research links, not promise unlock feed. OKX announcements endpoint returns HTTP 200 with no CORS; no proxy workaround. Binance monitoring tag is risk, not confirmed delisting. Deribit 8h-delayed OI (official notice 2026-11-10), no max pain/heatmap magnets. Coinbase research supports funding as carry/momentum background; quoted Muse numbers lack traceable datasets, not imported as backtest outcomes.
+
+### Fixed compression pilot
+119/120 assets, 60-day held-out signal dates 2026-10-24 <= close cutoff < 2026-12-23 UTC. 7,127 baseline 2,098 hits (29.44%); 29 compressed 6 (20.69%); 7 non-overlapping compressed 2 and same-date similar ATR% controls 2/7. No evidence of advantage in this small sample; V6 does not promote compression to direction score. Aggregate JSON only. Reproduce with node research-compression.mjs; current universe will vary.

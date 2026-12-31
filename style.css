@@ -8,3 +8,7 @@
 .long-score{color:var(--green)}.short-score{color:var(--red)}.long-score .meter span{background:var(--green)}.short-score .meter span{background:var(--red)}.radar-table th,.radar-table td{padding:8px}.radar-table .score{min-width:54px}.radar-table .meter{min-width:22px}@media(max-width:700px){.radar-table td{padding:0}}
 
 .score .coverage{font-size:10px;color:var(--muted);font-weight:400}.score{flex-wrap:wrap}.score .meter{min-width:16px}
+
+.depth-table th,.depth-table td{padding:8px;overflow-wrap:anywhere}.depth-table{margin-bottom:12px}#market-depth h2{margin:12px 0 4px}#market-depth .substatus{padding:8px 0}@media(max-width:700px){.depth-table td{padding:0}.depth-table tr{grid-template-columns:repeat(2,minmax(0,1fr))}.depth-table td:first-child{grid-column:1/-1}}
+
+.background-row{display:grid;grid-template-columns:minmax(120px,1fr) 2fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.background-row a{font-weight:650;color:var(--navy)}@media(max-width:700px){.background-row{grid-template-columns:1fr;gap:4px}}

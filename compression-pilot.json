@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "source": "Binance closed UTC daily candles; current eligible surviving universe",
+  "start": 1792800000000,
+  "end": 1797984000000,
+  "attempted": 120,
+  "covered": 119,
+  "failed": 1,
+  "halt": false,
+  "rule": "Prior-only BBW percentile <10 AND SMA TR14/TR50 <0.8 for >=5 consecutive complete UTC daily candles, minimum 90 previous BBW samples; no threshold tuning",
+  "outcome": "observe after close, delay one full daily bar, entry open i+2; 7 full days; either extreme >=20%; no fees/strategy",
+  "rawBaseline": {
+    "n": 7127,
+    "hit": 2098,
+    "up": 679,
+    "down": 1480,
+    "meanRV": 13.170625730514809
+  },
+  "rawCompression": {
+    "n": 29,
+    "hit": 6,
+    "up": 0,
+    "down": 6,
+    "meanRV": 8.822077578779837
+  },
+  "dedup": {
+    "n": 7,
+    "hit": 2,
+    "up": 0,
+    "down": 2,
+    "meanRV": 9.26662118221879
+  },
+  "matched": {
+    "n": 7,
+    "hit": 2,
+    "up": 0,
+    "down": 2,
+    "meanRV": 10.02770402354506
+  },
+  "matchedSignals": {
+    "n": 7,
+    "hit": 2,
+    "up": 0,
+    "down": 2,
+    "meanRV": 9.26662118221879
+  },
+  "notes": [
+    "Current survivors only; no historical eligibility/delisted universe. Overlapping raw observations; dedup removes within-symbol overlap but market correlation persists. Matched counts may differ. Event frequency, not return or validated trading edge. No six strategy stress tests because no strategy or calibrated model was tested."
+  ]
+}

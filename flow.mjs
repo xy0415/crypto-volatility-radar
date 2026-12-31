@@ -1,3 +1,4 @@
+import {percentile} from './signals.mjs';
 import {STEP,median} from './model.mjs';
 const N=x=>x==null||x===''?NaN:Number(x);
 const valid=Number.isFinite;
@@ -20,14 +21,14 @@ export function parseOiHistory(raw,symbol,cutoff,referencePrice){
  const m=new Map();
  for(const r of Array.isArray(raw)?raw:[]){
   const t=N(r.timestamp),q=N(r.sumOpenInterest),usd=N(r.sumOpenInterestValue),supply=N(r.CMCCirculatingSupply);
-  if(r.symbol===symbol&&valid(t)&&t%STEP===0&&t<=cutoff&&q>0&&usd>0&&referencePrice>0&&usd/q/referencePrice>=.8&&usd/q/referencePrice<=1.25)m.set(t,{t,q,usd,supply:supply>0?supply:null});
+  if(r.symbol===symbol&&valid(t)&&t%STEP===0&&t<=cutoff&&q>0&&usd>0)m.set(t,{t,q,usd,supply:supply>0?supply:null});
  }
  const latest=[...m.values()].sort((a,b)=>b.t-a.t)[0];
- if(!latest||cutoff-latest.t>STEP)return null;
- const deltas=Object.fromEntries(horizons.slice(0,3).map(([label,k])=>[label,ratio(latest.q,m.get(latest.t-k*STEP)?.q)]));
+ if(!latest||cutoff-latest.t>STEP||!(referencePrice>0)||latest.usd/latest.q/referencePrice<.8||latest.usd/latest.q/referencePrice>1.25)return null;
+ const deltas=Object.fromEntries(horizons.map(([label,k])=>[label,ratio(latest.q,m.get(latest.t-k*STEP)?.q)]));
  const seq=Array.from({length:5},(_,i)=>m.get(latest.t-(4-i)*STEP)?.q);
  const rises=seq.every(valid)?seq.slice(1).filter((q,i)=>q>seq[i]).length:null;
- return {source:'Binance 歷史 OI',ts:latest.t,q:latest.q,usd:latest.usd,deltas,rises,supply:latest.supply,cap:latest.supply?latest.supply*referencePrice:null,oiFloat:latest.supply?100*latest.q/latest.supply:null};
+ const rankHistory=[...m.values()].filter(x=>x.t<latest.t).map(x=>ratio(x.q,m.get(x.t-4*STEP)?.q)).filter(valid);return {rank1h:percentile(deltas['1h'],rankHistory,30),rankN:rankHistory.length,source:'Binance 歷史 OI',ts:latest.t,q:latest.q,usd:latest.usd,deltas,rises,supply:latest.supply,cap:latest.supply?latest.supply*referencePrice:null,oiFloat:latest.supply?100*latest.q/latest.supply:null};
 }
 export function snapshotOi(cur,records,now){
  const q=N(cur?.oiCcy),ts=N(cur?.ts),usd=N(cur?.oiUsd);
@@ -60,7 +61,7 @@ export function evidence(r){
  return {accumulation,agree,flowAligned,direction,funding:valid(f)?f:null,oiFloat:oi?.oiFloat??null,oiTurnover:oi?.usd>0&&r.flow?.turnover>0?100*oi.usd/r.flow.turnover:null,volatility:median((r.bars||[]).slice(-97,-1).map(b=>Math.log(b.h/b.l)).filter(x=>valid(x)&&x>0))};
 }
 export async function binanceOiHistory(get,r){
- const raw=await get('https://fapi.binance.com/futures/data/openInterestHist?symbol='+encodeURIComponent(r.id)+'&period=15m&limit=24&endTime='+r.t);
+ const raw=await get('https://fapi.binance.com/futures/data/openInterestHist?symbol='+encodeURIComponent(r.id)+'&period=15m&limit=100&endTime='+r.t);
  return parseOiHistory(raw,r.id,r.t,r.price);
 }
 export async function binanceSpotFlow(get,r){

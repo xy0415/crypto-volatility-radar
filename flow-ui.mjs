@@ -10,14 +10,14 @@ const node=(tag,txt,cl)=>{const x=document.createElement(tag);if(txt!==undefined
 function td(tr,label,value){const c=node('td');c.dataset.label=label;if(value instanceof Node)c.append(value);else c.textContent=value;tr.append(c);return c}
 function lines(main,sub){const d=node('div',main);if(sub)d.append(node('span',sub,'tiny'));return d}
 function empty(tb,cols,msg){const tr=node('tr'),c=node('td',msg,'empty');c.colSpan=cols;tr.append(c);tb.replaceChildren(tr)}
-const labels={early:'蓄勢 ≥60',capital:'增倉累積候選',burst:'爆發 ≥60',volume:'早期量比榜',mover:'已動漲跌榜',matched:'蓄勢・相近波動',cap_volume:'增倉・量比榜',cap_mover:'增倉・漲跌榜',cap_matched:'增倉・相近波動',ambush_long:'埋伏多頭 ≥60',ambush_short:'埋伏空頭 ≥60'};
+const labels={early:'蓄勢 ≥60',capital:'增倉累積候選',burst:'爆發 ≥60',volume:'早期量比榜',mover:'已動漲跌榜',matched:'蓄勢・相近波動',cap_volume:'增倉・量比榜',cap_mover:'增倉・漲跌榜',cap_matched:'增倉・相近波動',ambush_long:'V5 埋伏多頭 ≥60',ambush_short:'V5 埋伏空頭 ≥60',ambush_v6_long:'V6 埋伏多頭 ≥60',ambush_v6_short:'V6 埋伏空頭 ≥60',compression:'15m 波動壓縮',compression_match:'壓縮・相近波動對照',trigger_up:'收盤上破確認',trigger_down:'收盤下破確認'};
 function accumulation(r,e){return e.accumulation===true?'增倉累積候選':e.accumulation===null?'資料不足':'未符合條件'}
 function direction(r,e){const d=e.direction===1?'突破偏上':e.direction===-1?'突破偏下':'未確認一致突破';if(e.agree===null)return d+'／現貨未核';if(e.agree===0)return d+'／買賣力道分歧或弱';return d+'／'+(e.agree===1?'現貨及永續同向淨買':'現貨及永續同向淨賣')+(e.flowAligned?'，與突破一致':'，突破未一致')}
 function windowLine(x,k){return x?.[k]?pct(x[k].imbalance):'—'}
 export function renderFlow(rows,onSelect){
  const tb=$('flow-rows');if(!tb)return;const filter=$('flow-filter').value,q=$('flow-search').value.trim().toUpperCase();
  const all=rows.map(r=>({r,e:evidence(r)}));
- $('flow-count').textContent='掃描 '+rows.length+' 檔｜有可比較 1h OI '+all.filter(x=>valid(x.r.flow?.oi?.deltas['1h'])).length+'｜累積候選 '+all.filter(x=>x.e.accumulation===true).length+'｜有 OI／流通量 '+all.filter(x=>valid(x.e.oiFloat)).length+'｜有現貨／永續同窗 '+all.filter(x=>x.e.agree!==null).length;
+ $('flow-count').textContent='掃描 '+rows.length+' 檔｜有可比較 1h OI '+all.filter(x=>valid(x.r.flow?.oi?.deltas['1h'])).length+'｜累積候選 '+all.filter(x=>x.e.accumulation===true).length+'｜有 OI／流通量 '+all.filter(x=>valid(x.e.oiFloat)).length+'｜有現貨／永續同窗 '+all.filter(x=>x.e.agree!==null).length+'｜24h OI '+rows.filter(r=>valid(r.flow?.oi?.deltas?.['24h'])).length+'｜帳戶多空比 '+rows.filter(r=>r.flow?.accounts).length;
  const xs=all.filter(x=>(!q||x.r.sym.includes(q))&&(filter!=='capital'||x.e.accumulation===true)).sort((a,b)=>filter==='crowd'?(b.e.oiFloat??-1)-(a.e.oiFloat??-1):Number(b.e.accumulation===true)-Number(a.e.accumulation===true)||(b.r.buildup??-1)-(a.r.buildup??-1)||b.r.burst-a.r.burst);
  if(!xs.length){empty(tb,7,rows.length?'沒有符合條件的幣種':'等待實際掃描，無示範數值');return}
  const frag=document.createDocumentFragment();
@@ -58,7 +58,7 @@ export function renderLedger(ledger,error){
  const threshold=WINDOWS.find(x=>x[0]===h)?.[2];
  $('ledger-status').textContent=(error?error+'｜':'')+'本機共 '+ledger.records.length+' 筆；累計容量略過 '+ledger.skipped+' 筆。'+(ledger.batches.length?' 最近凍結 '+time(ledger.batches.at(-1).observedAt)+'，同收線組 '+ledger.batches.at(-1).sampled+' 檔／掃描目標 '+ledger.batches.at(-1).target+'。':' 尚未產生真實訊號。');
  summary.replaceChildren();for(const v of summarize(ledger,venue,h)){const tr=node('tr');td(tr,'紀錄類別',labels[v.g]);td(tr,'樣本',String(v.n));td(tr,'有結果',String(v.done));td(tr,'上行／下行',v.up+' / '+v.down);td(tr,'目標方向命中',v.done?v.hit+'/'+v.done+' ('+num(100*v.hit/v.done,1)+'%)':'—');td(tr,'待完成／缺資料',v.pending+' / '+v.missing);summary.append(tr)}
- $('ledger-definition').textContent=h+' 觀察任一方向達 '+threshold+'%（盤中最高／最低相對紙上進場）；埋伏多／空分組只計相應方向達門檻，其餘計任一方向；兩向可重疊，不是勝率。';
+ $('ledger-definition').textContent=h+' 觀察任一方向達 '+threshold+'%（盤中最高／最低相對紙上進場）；埋伏多／空及突破方向分組只計相應方向達門檻，其餘計任一方向；兩向可重疊，不是勝率。';
  const all=ledger.records.filter(r=>(venue==='all'||r.venue===venue)&&(group==='all'||r.groups.includes(group))).sort((a,b)=>b.observedAt-a.observedAt||a.id.localeCompare(b.id));
  if(!all.length){$('ledger-visible').textContent='0 筆';empty(tb,7,'目前沒有紀錄。掃描後才會凍結觀察，絕不回填舊訊號。');return}
  const frag=document.createDocumentFragment();for(const r of all.slice(0,150)){const tr=node('tr'),o=r.outcomes[h];td(tr,'幣種',lines(r.sym,r.venue==='okx'?'OKX':'Binance'));td(tr,'首次觀測／基準價',lines(time(r.observedAt),num(r.price,6)+' U'));td(tr,'紀錄原因',lines(r.groups.map(g=>labels[g]).join('、'),'多／空 '+num(r.ambushLong,0)+'／'+num(r.ambushShort,0)+'｜蓄勢 '+num(r.buildup,0)+'／爆發 '+num(r.burst,0)+'｜OI 1h '+pct(r.oi1h)+(r.latestCondition?'｜後續 '+r.latestCondition+'（'+time(r.latestAt)+'）':'')));td(tr,'紙上進場',lines(time(r.entry),o?.state==='done'?num(o.entryPrice,6)+' U':'尚無完整結果'));td(tr,'最高／最低變化',o?.state==='done'?pct(o.up,2)+' / '+pct(-o.down,2):'—');td(tr,'期末變化',o?.state==='done'?pct(o.close,2):'—');td(tr,'狀態',o?.state==='done'?(o.upHit||o.downHit?'達門檻'+(valid(o.firstHitBarEnd)?' · 首次 '+time(o.firstHitBarEnd):''):'未達門檻'):o?.state==='missing'?'缺資料':'等待觀察');frag.append(tr)}tb.replaceChildren(frag);$('ledger-visible').textContent='顯示最新 '+Math.min(150,all.length)+'／'+all.length+' 筆（完整紀錄可匯出到本機）。';
