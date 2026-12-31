@@ -15,8 +15,15 @@ export function feature(a,i,btcByTime){
  const brMagnitude=breakDirection===1?Math.log(x.c/hi)/mR:breakDirection===-1?Math.log(lo/x.c)/mR:0;
  const parts={vol:30*clamp(Math.log2(Math.max(1,volume))/3),range:20*clamp((range-1)/3),compression:15*clamp((1-compression)/.6),breakout:20*clamp(brMagnitude),relative:15*clamp(Math.abs(relative)/4)};
  const score=Object.values(parts).reduce((s,v)=>s+v,0);
+ const last4=a.slice(i-3,i+1),pastRange=100*(Math.max(...last4.map(b=>b.h))/Math.min(...last4.map(b=>b.l))-1),early=pastRange<5&&Math.abs(ret)<5;
  const direction=breakDirection&&Math.sign(relative)===breakDirection?breakDirection:0;
- return {t:x.t+STEP,price:x.c,volume,range,compression,ret,relative,breakDirection,score,direction,parts,stage:Math.abs(ret)>=5?'已大幅移動':breakDirection?'突破中':compression<=.65&&volume>=1.8?'蓄勢觀察':'一般監測'};
+ // Two separate research ranks. The price gate is deliberately not a zero/fill.
+ const sustained=median(last4.map(b=>b.v))/medV;
+ const buildupParts={volume:40*clamp(Math.log2(Math.max(1,volume))/3),sustained:25*clamp(Math.log2(Math.max(1,sustained))/2),compression:20*clamp((1-compression)/.6),containment:15*clamp(1-pastRange/5)};
+ const burstParts={range:30*clamp((range-1)/3),breakout:25*clamp(brMagnitude),movement:20*clamp(Math.max(Math.abs(ret),pastRange)/5),volume:15*clamp(Math.log2(Math.max(1,volume))/3),relative:10*clamp(Math.abs(relative)/4)};
+ const buildup=early?Object.values(buildupParts).reduce((s,v)=>s+v,0):null;
+ const burst=Object.values(burstParts).reduce((s,v)=>s+v,0);
+ return {t:x.t+STEP,price:x.c,volume,range,compression,ret,relative,breakDirection,score,direction,parts,pastRange,early,sustained,buildup,burst,buildupParts,burstParts,stage:!early?'已大幅移動':breakDirection?'突破中':buildup>=60?'蓄勢觀察':'一般監測'};
 }
 export function event(a,i,threshold=.05,horizon=4){if(i+horizon>=a.length||a[i+horizon].t-a[i].t!==horizon*STEP)return null;const start=a[i+1].o,fs=a.slice(i+1,i+horizon+1),up=Math.max(...fs.map(x=>x.h))/start-1,down=1-Math.min(...fs.map(x=>x.l))/start;return {up,down,hit:up>=threshold||down>=threshold,dir:up>=threshold&&down<threshold?1:down>=threshold&&up<threshold?-1:0}}
 export function netSpread(buy,sell,buyFee,sellFee,slippage){return (sell*(1-sellFee-slippage)/(buy*(1+buyFee+slippage))-1)*100}

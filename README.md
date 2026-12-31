@@ -1,8 +1,8 @@
 # 加密異動雷達
 
-GitHub Pages：部署成功後使用本倉庫的 Pages 網址。
+GitHub Pages：<https://xy0415.github.io/crypto-volatility-radar/>。
 
-唯讀市場研究，非投資或交易建議。以 OKX 15 分鐘已收 K 線、公開現貨／永續行情、未平倉量、資金費率，及 Binance 公開買賣報價為資料來源。沒有帳戶 API 連接、金鑰、下單能力或付費資料。行情由瀏覽器直接向交易所請求；若 CORS、區域、限速或網路限制使資料不可用，會顯示錯誤或過舊，不使用假資料。
+唯讀市場研究，非投資或交易建議。以 OKX 與 Binance 15 分鐘已收 K 線、公開現貨／永續行情、未平倉量、資金費率為資料來源，Binance 另涵蓋成交筆數與主動買賣成交量。沒有帳戶 API 連接、金鑰、下單能力或付費資料。個人非商業研究用途，行情由使用者的瀏覽器在手動更新或自行開啟定時更新時直接向交易所請求；若 CORS、區域、限速或網路限制使資料不可用，會顯示錯誤或過舊，不使用假資料。
 
 ## 研究
 
@@ -10,4 +10,16 @@ GitHub Pages：部署成功後使用本倉庫的 Pages 網址。
 
 跨交易所試算使用最佳買賣檔及可修改的費率、滑價、再平衡成本，未計算完整訂單簿深度、兩腿成交差、實際資產身分與網路兼容、對手方、充提限制或借幣成本，因此只是價差觀察。資金費率單期試算也不是可鎖定收益。
 
-下一階段：至少 180 天點時標的清單，退市幣、歷史 OI／資金費率、L2 深度、清算／消息及解鎖資料，設定預先固定盲測、獨立市場狀態、事件去重、成本 1/2/3 倍、延遲與參數擾動，再做紙上成交。
+`research-v2.json` 為擴大研究的聚合結果：固定流動性篩選與時間窗、近 60 日 OKX、2026/7–11 Binance Vision（各自實際有效樣本詳見網頁），1h ≥5% 與 4h ≥10% 事件基準、前兆／去重／誤報、方向、成本與 15 分鐘延遲。Binance 衍生品指標僅在真實歷史覆蓋內使用。前瞻紙上觀測分數在模擬進場基準前凍結，缺失批次不回溯填補。市場存活偏誤、四小時觀測重疊、小樣本與成交限制仍存在。
+
+下一階段：至少 180 天含退市幣的點時標的清單、長期 OI、L2 深度、清算與消息／解鎖資料，以及更多前瞻觀測；須獨立驗證成本後表現，不設定虛假勝率。
+
+## 資料授權
+歷史研究聚合摘要使用 Binance Vision 公開資料，署名 [Binance Vision](https://github.com/binance/binance-public-data) 並依 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 與其 [Vision Dataset Terms](https://github.com/binance/binance-public-data/blob/master/TERMS_AND_CONDITIONS.md) 提供非商業教育研究。本倉庫不包含原始歷史市場資料或模型權重。OKX 官方 [API 協議](https://www.okx.com/zh-hant/help/okx-api-agreement) 與資料權限亦適用；本工具不是資料轉售、付費訊號平台或交易代操服務。
+
+## Dual score / additional public market data
+- Buildup score (0–100): current volume 40, sustained four-bar volume 25, prior compression 20, containment 15. Not applicable when either last four-bar high/low range or absolute one-hour return reaches 5%.
+- Burst score (0–100): current range 30, breakout 25, absolute recent movement 20, volume 15, BTC-relative move 10. Current movement, not a forecast.
+- 60 and 70 are research thresholds, not probabilities. Retrospective evaluation in `dual-research.json` uses already inspected historical periods; not blind. Old research uses the old score, not the new score. High buildup score is not shown as an arbitrage signal.
+- Bitget anonymous read-only detail lookup: [official derivatives API](https://www.bitget.com/docs/catalog/market/derivatives), [market API](https://www.bitget.com/docs/catalog/market/market-data), [taker activity](https://www.bitget.com/docs/catalog/classic-common-apidata/classic-common-apidata). On demand only; verifies online same-name crypto perpetual and plausible price, not chain identity. Open interest/funding, returned liquidation sample (not a total), 5-level order book and active flow remain separate, conservative timestamp checks and visible missing values. No key, no persisted third-party raw data, no automated trades. For personal noncommercial research, subject to provider terms.
+- Gate documented public contract statistics are technically accessible but not integrated while applicable use restrictions for arbitrage/redistribution remain uncertain. Bybit/DEXScreener access failed; do not circumvent. CoinGecko market metadata is not joined without asset identity confirmation and appropriate API terms.

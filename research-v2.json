@@ -1,0 +1,4083 @@
+{
+  "version": 2,
+  "generated_utc": "2026-12-31T01:45:15.430654+00:00",
+  "distinct_symbol_codes": 181,
+  "label_note": "不同幣種代號去重估計，而非已透過合約位址認證的跨平台唯一資產",
+  "providers": [
+    {
+      "provider": "okx",
+      "label": "OKX 歷史驗證",
+      "period": "2026-10-31–2026-12-30 UTC；測試段：2026/12/17–30（台灣日期附近，14日先導部分曾查看）",
+      "tested_symbols": 115,
+      "bars_total": 664398,
+      "feature_rows": 647513,
+      "funding_rows": 0,
+      "oi_rows": 0,
+      "rule_results": {
+        "1h": {
+          "threshold_pct": 5,
+          "splits": {
+            "train": {
+              "n": 338694,
+              "symbols": 114,
+              "baseline": {
+                "n": 338694,
+                "hits": 4056,
+                "precision": 0.011975411433329199,
+                "recall": 1.0,
+                "base": 0.011975411433329199,
+                "lift": 1.0,
+                "up_only": 1949,
+                "down_only": 2034,
+                "dual": 73,
+                "direction_n": 30149,
+                "direction_correct_event": 516
+              },
+              "rules": {
+                "全部樣本": {
+                  "n": 338694,
+                  "hits": 4056,
+                  "precision": 0.011975411433329199,
+                  "recall": 1.0,
+                  "base": 0.011975411433329199,
+                  "lift": 1.0,
+                  "up_only": 1949,
+                  "down_only": 2034,
+                  "dual": 73,
+                  "direction_n": 30149,
+                  "direction_correct_event": 516,
+                  "coverage": 338694
+                },
+                "嚴格未異動母體（補充比較）": {
+                  "n": 332239,
+                  "hits": 2929,
+                  "precision": 0.008815942740015471,
+                  "recall": 0.7221400394477318,
+                  "base": 0.011975411433329199,
+                  "lift": 0.7361703427975346,
+                  "up_only": 1363,
+                  "down_only": 1554,
+                  "dual": 12,
+                  "direction_n": 28218,
+                  "direction_correct_event": 370,
+                  "coverage": 338694
+                },
+                "量比≥2": {
+                  "n": 66163,
+                  "hits": 1826,
+                  "precision": 0.02759850671825643,
+                  "recall": 0.45019723865877714,
+                  "base": 0.011975411433329199,
+                  "lift": 2.3045977895545224,
+                  "up_only": 849,
+                  "down_only": 913,
+                  "dual": 64,
+                  "direction_n": 14831,
+                  "direction_correct_event": 386,
+                  "coverage": 338694
+                },
+                "量比≥3": {
+                  "n": 34426,
+                  "hits": 1344,
+                  "precision": 0.03904026026840179,
+                  "recall": 0.33136094674556216,
+                  "base": 0.011975411433329199,
+                  "lift": 3.2600349880044566,
+                  "up_only": 610,
+                  "down_only": 675,
+                  "dual": 59,
+                  "direction_n": 9754,
+                  "direction_correct_event": 304,
+                  "coverage": 338694
+                },
+                "振幅比≥2": {
+                  "n": 34466,
+                  "hits": 1191,
+                  "precision": 0.03455579411594035,
+                  "recall": 0.29363905325443784,
+                  "base": 0.011975411433329199,
+                  "lift": 2.8855621627969184,
+                  "up_only": 536,
+                  "down_only": 597,
+                  "dual": 58,
+                  "direction_n": 9969,
+                  "direction_correct_event": 305,
+                  "coverage": 338694
+                },
+                "壓縮≤0.65且量比≥1.8": {
+                  "n": 2492,
+                  "hits": 30,
+                  "precision": 0.012038523274478331,
+                  "recall": 0.0073964497041420114,
+                  "base": 0.011975411433329199,
+                  "lift": 1.005270118818088,
+                  "up_only": 11,
+                  "down_only": 18,
+                  "dual": 1,
+                  "direction_n": 849,
+                  "direction_correct_event": 14,
+                  "coverage": 338694
+                },
+                "一致方向突破": {
+                  "n": 30149,
+                  "hits": 739,
+                  "precision": 0.02451159242429268,
+                  "recall": 0.18219921104536488,
+                  "base": 0.011975411433329199,
+                  "lift": 2.0468267466847596,
+                  "up_only": 296,
+                  "down_only": 419,
+                  "dual": 24,
+                  "direction_n": 30149,
+                  "direction_correct_event": 516,
+                  "coverage": 338694
+                },
+                "相對BTC偏離≥2%": {
+                  "n": 10776,
+                  "hits": 1161,
+                  "precision": 0.10773942093541203,
+                  "recall": 0.28624260355029585,
+                  "base": 0.011975411433329199,
+                  "lift": 8.996719781631766,
+                  "up_only": 577,
+                  "down_only": 528,
+                  "dual": 56,
+                  "direction_n": 3655,
+                  "direction_correct_event": 215,
+                  "coverage": 338694
+                },
+                "高分≥50": {
+                  "n": 9775,
+                  "hits": 754,
+                  "precision": 0.07713554987212276,
+                  "recall": 0.1858974358974359,
+                  "base": 0.011975411433329199,
+                  "lift": 6.441160731851269,
+                  "up_only": 334,
+                  "down_only": 367,
+                  "dual": 53,
+                  "direction_n": 6923,
+                  "direction_correct_event": 255,
+                  "coverage": 338694
+                },
+                "高分≥60": {
+                  "n": 5223,
+                  "hits": 476,
+                  "precision": 0.09113536281830366,
+                  "recall": 0.11735700197238659,
+                  "base": 0.011975411433329199,
+                  "lift": 7.610207242204768,
+                  "up_only": 186,
+                  "down_only": 248,
+                  "dual": 42,
+                  "direction_n": 4420,
+                  "direction_correct_event": 196,
+                  "coverage": 338694
+                },
+                "高分≥70": {
+                  "n": 2810,
+                  "hits": 209,
+                  "precision": 0.07437722419928826,
+                  "recall": 0.05152859960552268,
+                  "base": 0.011975411433329199,
+                  "lift": 6.210828297079324,
+                  "up_only": 81,
+                  "down_only": 107,
+                  "dual": 21,
+                  "direction_n": 2605,
+                  "direction_correct_event": 123,
+                  "coverage": 338694
+                },
+                "高分≥60且嚴格未異動": {
+                  "n": 3418,
+                  "hits": 101,
+                  "precision": 0.02954944411936805,
+                  "recall": 0.02490138067061144,
+                  "base": 0.011975411433329199,
+                  "lift": 2.467509720553561,
+                  "up_only": 23,
+                  "down_only": 77,
+                  "dual": 1,
+                  "direction_n": 3010,
+                  "direction_correct_event": 88,
+                  "coverage": 338694
+                },
+                "主動買賣失衡≥0.35": {
+                  "coverage": 0,
+                  "n": 0,
+                  "hits": 0,
+                  "precision": null,
+                  "base": null
+                },
+                "失衡≥0.35且量比≥2": {
+                  "coverage": 0,
+                  "n": 0,
+                  "hits": 0,
+                  "precision": null,
+                  "base": null
+                },
+                "成交筆數比≥2": {
+                  "coverage": 0,
+                  "n": 0,
+                  "hits": 0,
+                  "precision": null,
+                  "base": null
+                },
+                "已結算等值8h費率絕對值≥0.08%": {
+                  "coverage": 0,
+                  "n": 0,
+                  "hits": 0,
+                  "precision": null,
+                  "base": null
+                },
+                "OI一小時增減絕對值≥5%且量比≥2": {
+                  "coverage": 0,
+                  "n": 0,
+                  "hits": 0,
+                  "precision": null,
+                  "base": null
+                }
+              }
+            },
+            "validation": {
+              "n": 152887,
+              "symbols": 115,
+              "baseline": {
+                "n": 152887,
+                "hits": 3523,
+                "precision": 0.02304316259721232,
+                "recall": 1.0,
+                "base": 0.02304316259721232,
+                "lift": 1.0,
+                "up_only": 1769,
+                "down_only": 1717,
+                "dual": 37,
+                "direction_n": 11484,
+                "direction_correct_event": 474
+              },
+              "rules": {
+                "全部樣本": {
+                  "n": 152887,
+                  "hits": 3523,
+                  "precision": 0.02304316259721232,
+                  "recall": 1.0,
+                  "base": 0.02304316259721232,
+                  "lift": 1.0,
+                  "up_only": 1769,
+                  "down_only": 1717,
+                  "dual": 37,
+                  "direction_n": 11484,
+                  "direction_correct_event": 474,
+                  "coverage": 152887
+                },
+                "嚴格未異動母體（補充比較）": {
+                  "n": 147110,
+                  "hits": 2230,
+                  "precision": 0.015158724763782204,
+                  "recall": 0.6329832529094521,
+                  "base": 0.02304316259721232,
+                  "lift": 0.6578404635141555,
+                  "up_only": 1107,
+                  "down_only": 1115,
+                  "dual": 8,
+                  "direction_n": 10238,
+                  "direction_correct_event": 216,
+                  "coverage": 152887
+                },
+                "量比≥2": {
+                  "n": 29362,
+                  "hits": 1579,
+                  "precision": 0.053776990668210616,
+                  "recall": 0.4481975588986659,
+                  "base": 0.02304316259721232,
+                  "lift": 2.3337504321006857,
+                  "up_only": 799,
+                  "down_only": 756,
+                  "dual": 24,
+                  "direction_n": 5270,
+                  "direction_correct_event": 370,
+                  "coverage": 152887
+                },
+                "量比≥3": {
+                  "n": 15495,
+                  "hits": 1157,
+                  "precision": 0.07466924814456276,
+                  "recall": 0.3284132841328413,
+                  "base": 0.02304316259721232,
+                  "lift": 3.240407987816567,
+                  "up_only": 617,
+                  "down_only": 521,
+                  "dual": 19,
+                  "direction_n": 3399,
+                  "direction_correct_event": 307,
+                  "coverage": 152887
+                },
+                "振幅比≥2": {
+                  "n": 15522,
+                  "hits": 1152,
+                  "precision": 0.07421724004638577,
+                  "recall": 0.32699403917116093,
+                  "base": 0.02304316259721232,
+                  "lift": 3.22079227333857,
+                  "up_only": 631,
+                  "down_only": 502,
+                  "dual": 19,
+                  "direction_n": 3560,
+                  "direction_correct_event": 342,
+                  "coverage": 152887
+                },
+                "壓縮≤0.65且量比≥1.8": {
+                  "n": 882,
+                  "hits": 18,
+                  "precision": 0.02040816326530612,
+                  "recall": 0.00510928186204939,
+                  "base": 0.02304316259721232,
+                  "lift": 0.8856494059446088,
+                  "up_only": 14,
+                  "down_only": 4,
+                  "dual": 0,
+                  "direction_n": 219,
+                  "direction_correct_event": 9,
+                  "coverage": 152887
+                },
+                "一致方向突破": {
+                  "n": 11484,
+                  "hits": 630,
+                  "precision": 0.054858934169279,
+                  "recall": 0.17882486517172863,
+                  "base": 0.02304316259721232,
+                  "lift": 2.380703340431041,
+                  "up_only": 253,
+                  "down_only": 364,
+                  "dual": 13,
+                  "direction_n": 11484,
+                  "direction_correct_event": 474,
+                  "coverage": 152887
+                },
+                "相對BTC偏離≥2%": {
+                  "n": 9491,
+                  "hits": 1262,
+                  "precision": 0.13296807501843852,
+                  "recall": 0.3582174283281294,
+                  "base": 0.02304316259721232,
+                  "lift": 5.770391735834235,
+                  "up_only": 676,
+                  "down_only": 557,
+                  "dual": 29,
+                  "direction_n": 2194,
+                  "direction_correct_event": 309,
+                  "coverage": 152887
+                },
+                "高分≥50": {
+                  "n": 4655,
+                  "hits": 775,
+                  "precision": 0.16648764769065522,
+                  "recall": 0.21998296906045983,
+                  "base": 0.02304316259721232,
+                  "lift": 7.225034627442862,
+                  "up_only": 397,
+                  "down_only": 361,
+                  "dual": 17,
+                  "direction_n": 2445,
+                  "direction_correct_event": 311,
+                  "coverage": 152887
+                },
+                "高分≥60": {
+                  "n": 2332,
+                  "hits": 536,
+                  "precision": 0.22984562607204118,
+                  "recall": 0.1521430598921374,
+                  "base": 0.02304316259721232,
+                  "lift": 9.97456946729383,
+                  "up_only": 252,
+                  "down_only": 270,
+                  "dual": 14,
+                  "direction_n": 1533,
+                  "direction_correct_event": 266,
+                  "coverage": 152887
+                },
+                "高分≥70": {
+                  "n": 1081,
+                  "hits": 297,
+                  "precision": 0.27474560592044406,
+                  "recall": 0.08430315072381493,
+                  "base": 0.02304316259721232,
+                  "lift": 11.923085850797312,
+                  "up_only": 115,
+                  "down_only": 170,
+                  "dual": 12,
+                  "direction_n": 879,
+                  "direction_correct_event": 213,
+                  "coverage": 152887
+                },
+                "高分≥60且嚴格未異動": {
+                  "n": 1156,
+                  "hits": 72,
+                  "precision": 0.06228373702422145,
+                  "recall": 0.02043712744819756,
+                  "base": 0.02304316259721232,
+                  "lift": 2.7029161800800865,
+                  "up_only": 38,
+                  "down_only": 34,
+                  "dual": 0,
+                  "direction_n": 806,
+                  "direction_correct_event": 63,
+                  "coverage": 152887
+                },
+                "主動買賣失衡≥0.35": {
+                  "coverage": 0,
+                  "n": 0,
+                  "hits": 0,
+                  "precision": null,
+                  "base": null
+                },
+                "失衡≥0.35且量比≥2": {
+                  "coverage": 0,
+                  "n": 0,
+                  "hits": 0,
+                  "precision": null,
+                  "base": null
+                },
+                "成交筆數比≥2": {
+                  "coverage": 0,
+                  "n": 0,
+                  "hits": 0,
+                  "precision": null,
+                  "base": null
+                },
+                "已結算等值8h費率絕對值≥0.08%": {
+                  "coverage": 0,
+                  "n": 0,
+                  "hits": 0,
+                  "precision": null,
+                  "base": null
+                },
+                "OI一小時增減絕對值≥5%且量比≥2": {
+                  "coverage": 0,
+                  "n": 0,
+                  "hits": 0,
+                  "precision": null,
+                  "base": null
+                }
+              }
+            },
+            "test": {
+              "n": 153640,
+              "symbols": 115,
+              "baseline": {
+                "n": 153640,
+                "hits": 1395,
+                "precision": 0.009079666753449622,
+                "recall": 1.0,
+                "base": 0.009079666753449622,
+                "lift": 1.0,
+                "up_only": 893,
+                "down_only": 479,
+                "dual": 23,
+                "direction_n": 12511,
+                "direction_correct_event": 156
+              },
+              "rules": {
+                "全部樣本": {
+                  "n": 153640,
+                  "hits": 1395,
+                  "precision": 0.009079666753449622,
+                  "recall": 1.0,
+                  "base": 0.009079666753449622,
+                  "lift": 1.0,
+                  "up_only": 893,
+                  "down_only": 479,
+                  "dual": 23,
+                  "direction_n": 12511,
+                  "direction_correct_event": 156,
+                  "coverage": 153640
+                },
+                "嚴格未異動母體（補充比較）": {
+                  "n": 151382,
+                  "hits": 895,
+                  "precision": 0.005912195637526258,
+                  "recall": 0.6415770609318996,
+                  "base": 0.009079666753449622,
+                  "lift": 0.6511467654118526,
+                  "up_only": 649,
+                  "down_only": 245,
+                  "dual": 1,
+                  "direction_n": 11984,
+                  "direction_correct_event": 85,
+                  "coverage": 153640
+                },
+                "量比≥2": {
+                  "n": 31549,
+                  "hits": 735,
+                  "precision": 0.02329709341025072,
+                  "recall": 0.5268817204301075,
+                  "base": 0.009079666753449622,
+                  "lift": 2.565853355950481,
+                  "up_only": 448,
+                  "down_only": 268,
+                  "dual": 19,
+                  "direction_n": 6420,
+                  "direction_correct_event": 131,
+                  "coverage": 153640
+                },
+                "量比≥3": {
+                  "n": 17098,
+                  "hits": 602,
+                  "precision": 0.03520879635045034,
+                  "recall": 0.43154121863799283,
+                  "base": 0.009079666753449622,
+                  "lift": 3.87776306185175,
+                  "up_only": 349,
+                  "down_only": 234,
+                  "dual": 19,
+                  "direction_n": 4216,
+                  "direction_correct_event": 117,
+                  "coverage": 153640
+                },
+                "振幅比≥2": {
+                  "n": 15272,
+                  "hits": 511,
+                  "precision": 0.03345992666317444,
+                  "recall": 0.36630824372759857,
+                  "base": 0.009079666753449622,
+                  "lift": 3.6851491989463234,
+                  "up_only": 298,
+                  "down_only": 200,
+                  "dual": 13,
+                  "direction_n": 4253,
+                  "direction_correct_event": 120,
+                  "coverage": 153640
+                },
+                "壓縮≤0.65且量比≥1.8": {
+                  "n": 1347,
+                  "hits": 9,
+                  "precision": 0.0066815144766146995,
+                  "recall": 0.0064516129032258064,
+                  "base": 0.009079666753449622,
+                  "lift": 0.735876619488948,
+                  "up_only": 8,
+                  "down_only": 1,
+                  "dual": 0,
+                  "direction_n": 369,
+                  "direction_correct_event": 4,
+                  "coverage": 153640
+                },
+                "一致方向突破": {
+                  "n": 12511,
+                  "hits": 247,
+                  "precision": 0.019742626488689952,
+                  "recall": 0.1770609318996416,
+                  "base": 0.009079666753449622,
+                  "lift": 2.174377873636075,
+                  "up_only": 159,
+                  "down_only": 79,
+                  "dual": 9,
+                  "direction_n": 12511,
+                  "direction_correct_event": 156,
+                  "coverage": 153640
+                },
+                "相對BTC偏離≥2%": {
+                  "n": 5501,
+                  "hits": 587,
+                  "precision": 0.10670787129612798,
+                  "recall": 0.42078853046594983,
+                  "base": 0.009079666753449622,
+                  "lift": 11.752399531137709,
+                  "up_only": 313,
+                  "down_only": 254,
+                  "dual": 20,
+                  "direction_n": 1581,
+                  "direction_correct_event": 106,
+                  "coverage": 153640
+                },
+                "高分≥50": {
+                  "n": 4501,
+                  "hits": 349,
+                  "precision": 0.0775383248167074,
+                  "recall": 0.25017921146953404,
+                  "base": 0.009079666753449622,
+                  "lift": 8.539776505260878,
+                  "up_only": 184,
+                  "down_only": 151,
+                  "dual": 14,
+                  "direction_n": 2788,
+                  "direction_correct_event": 112,
+                  "coverage": 153640
+                },
+                "高分≥60": {
+                  "n": 2194,
+                  "hits": 230,
+                  "precision": 0.1048313582497721,
+                  "recall": 0.16487455197132617,
+                  "base": 0.009079666753449622,
+                  "lift": 11.545727513616479,
+                  "up_only": 120,
+                  "down_only": 99,
+                  "dual": 11,
+                  "direction_n": 1696,
+                  "direction_correct_event": 92,
+                  "coverage": 153640
+                },
+                "高分≥70": {
+                  "n": 946,
+                  "hits": 116,
+                  "precision": 0.1226215644820296,
+                  "recall": 0.08315412186379928,
+                  "base": 0.009079666753449622,
+                  "lift": 13.505073238006473,
+                  "up_only": 66,
+                  "down_only": 44,
+                  "dual": 6,
+                  "direction_n": 904,
+                  "direction_correct_event": 69,
+                  "coverage": 153640
+                },
+                "高分≥60且嚴格未異動": {
+                  "n": 1542,
+                  "hits": 42,
+                  "precision": 0.027237354085603113,
+                  "recall": 0.030107526881720432,
+                  "base": 0.009079666753449622,
+                  "lift": 2.999818696567787,
+                  "up_only": 33,
+                  "down_only": 9,
+                  "dual": 0,
+                  "direction_n": 1297,
+                  "direction_correct_event": 35,
+                  "coverage": 153640
+                },
+                "主動買賣失衡≥0.35": {
+                  "coverage": 0,
+                  "n": 0,
+                  "hits": 0,
+                  "precision": null,
+                  "base": null
+                },
+                "失衡≥0.35且量比≥2": {
+                  "coverage": 0,
+                  "n": 0,
+                  "hits": 0,
+                  "precision": null,
+                  "base": null
+                },
+                "成交筆數比≥2": {
+                  "coverage": 0,
+                  "n": 0,
+                  "hits": 0,
+                  "precision": null,
+                  "base": null
+                },
+                "已結算等值8h費率絕對值≥0.08%": {
+                  "coverage": 0,
+                  "n": 0,
+                  "hits": 0,
+                  "precision": null,
+                  "base": null
+                },
+                "OI一小時增減絕對值≥5%且量比≥2": {
+                  "coverage": 0,
+                  "n": 0,
+                  "hits": 0,
+                  "precision": null,
+                  "base": null
+                }
+              },
+              "diagnostics": {
+                "strict_early_dedup": {
+                  "n": 1365,
+                  "hits": 34,
+                  "precision": 0.02490842490842491,
+                  "recall": 0.024372759856630826,
+                  "base": 0.009079666753449622,
+                  "lift": 2.743319285254769,
+                  "up_only": 26,
+                  "down_only": 8,
+                  "dual": 0,
+                  "direction_n": 1162,
+                  "direction_correct_event": 30
+                },
+                "all_high_dedup": {
+                  "n": 1666,
+                  "hits": 111,
+                  "precision": 0.0666266506602641,
+                  "recall": 0.07956989247311828,
+                  "base": 0.009079666753449622,
+                  "lift": 7.338006170210019,
+                  "up_only": 64,
+                  "down_only": 44,
+                  "dual": 3,
+                  "direction_n": 1377,
+                  "direction_correct_event": 56
+                },
+                "strict_early_block_ci": [
+                  0.01769875935463677,
+                  0.026905509288609224,
+                  0.03993570552464332
+                ],
+                "top3_hits": 10,
+                "without_top3": {
+                  "n": 1502,
+                  "hits": 32,
+                  "precision": 0.02130492676431425,
+                  "recall": 0.026101141924959218,
+                  "base": 0.008193434559452524,
+                  "lift": 2.6002437207160436,
+                  "up_only": 24,
+                  "down_only": 8,
+                  "dual": 0,
+                  "direction_n": 1262,
+                  "direction_correct_event": 29
+                },
+                "regimes": {
+                  "BTC_up": {
+                    "n": 33925,
+                    "stat": {
+                      "n": 419,
+                      "hits": 10,
+                      "precision": 0.02386634844868735,
+                      "recall": 0.03278688524590164,
+                      "base": 0.00899042004421518,
+                      "lift": 2.6546422003990764,
+                      "up_only": 7,
+                      "down_only": 3,
+                      "dual": 0,
+                      "direction_n": 301,
+                      "direction_correct_event": 9
+                    }
+                  },
+                  "BTC_down": {
+                    "n": 10580,
+                    "stat": {
+                      "n": 99,
+                      "hits": 2,
+                      "precision": 0.020202020202020204,
+                      "recall": 0.01834862385321101,
+                      "base": 0.010302457466918715,
+                      "lift": 1.9608933370401262,
+                      "up_only": 1,
+                      "down_only": 1,
+                      "dual": 0,
+                      "direction_n": 93,
+                      "direction_correct_event": 2
+                    }
+                  },
+                  "BTC_range": {
+                    "n": 109135,
+                    "stat": {
+                      "n": 1024,
+                      "hits": 30,
+                      "precision": 0.029296875,
+                      "recall": 0.03058103975535168,
+                      "base": 0.008988866999587666,
+                      "lift": 3.259240013379205,
+                      "up_only": 25,
+                      "down_only": 5,
+                      "dual": 0,
+                      "direction_n": 903,
+                      "direction_correct_event": 24
+                    }
+                  }
+                },
+                "secondary_threshold": 3,
+                "secondary": {
+                  "n": 1542,
+                  "hits": 165,
+                  "precision": 0.10700389105058365,
+                  "recall": 0.027652086475615886,
+                  "base": 0.03883754230669097,
+                  "lift": 2.755166385287694,
+                  "up_only": 98,
+                  "down_only": 65,
+                  "dual": 2,
+                  "direction_n": 1297,
+                  "direction_correct_event": 104
+                },
+                "paper": {
+                  "n": 1171,
+                  "gross_mean_pct": 0.003213374176993966,
+                  "cost_tiers": [
+                    {
+                      "round_trip_cost_pct": 0.2,
+                      "mean_pct": -0.19678662717342377,
+                      "positive_pct": 37.14773697694279,
+                      "delay_15m_mean_pct": -0.17839211225509644
+                    },
+                    {
+                      "round_trip_cost_pct": 0.4,
+                      "mean_pct": -0.396786630153656,
+                      "positive_pct": 30.486763450042698,
+                      "delay_15m_mean_pct": -0.3783921003341675
+                    },
+                    {
+                      "round_trip_cost_pct": 0.6,
+                      "mean_pct": -0.596786618232727,
+                      "positive_pct": 25.27754056362084,
+                      "delay_15m_mean_pct": -0.5783921480178833
+                    }
+                  ],
+                  "limitations": "Non-overlap per symbol only; gross close return minus assumed fee/slippage; excludes funding/borrow/depth/portfolio margin and fills. Not full strategy backtest."
+                }
+              }
+            }
+          }
+        },
+        "4h": {
+          "threshold_pct": 10,
+          "splits": {
+            "train": {
+              "n": 337326,
+              "symbols": 114,
+              "baseline": {
+                "n": 337326,
+                "hits": 2862,
+                "precision": 0.008484374166236815,
+                "recall": 1.0,
+                "base": 0.008484374166236815,
+                "lift": 1.0,
+                "up_only": 1717,
+                "down_only": 1089,
+                "dual": 56,
+                "direction_n": 30078,
+                "direction_correct_event": 237
+              },
+              "rules": {
+                "全部樣本": {
+                  "n": 337326,
+                  "hits": 2862,
+                  "precision": 0.008484374166236815,
+                  "recall": 1.0,
+                  "base": 0.008484374166236815,
+                  "lift": 1.0,
+                  "up_only": 1717,
+                  "down_only": 1089,
+                  "dual": 56,
+                  "direction_n": 30078,
+                  "direction_correct_event": 237,
+                  "coverage": 337326
+                },
+                "嚴格未異動母體（補充比較）": {
+                  "n": 330922,
+                  "hits": 1917,
+                  "precision": 0.005792905881144197,
+                  "recall": 0.6698113207547169,
+                  "base": 0.008484374166236815,
+                  "lift": 0.6827735042847125,
+                  "up_only": 1169,
+                  "down_only": 723,
+                  "dual": 25,
+                  "direction_n": 28153,
+                  "direction_correct_event": 143,
+                  "coverage": 337326
+                },
+                "量比≥2": {
+                  "n": 65811,
+                  "hits": 1257,
+                  "precision": 0.019100150430779048,
+                  "recall": 0.4392033542976939,
+                  "base": 0.008484374166236815,
+                  "lift": 2.2512150049660984,
+                  "up_only": 765,
+                  "down_only": 446,
+                  "dual": 46,
+                  "direction_n": 14789,
+                  "direction_correct_event": 171,
+                  "coverage": 337326
+                },
+                "量比≥3": {
+                  "n": 34226,
+                  "hits": 921,
+                  "precision": 0.026909367147782387,
+                  "recall": 0.3218029350104822,
+                  "base": 0.008484374166236815,
+                  "lift": 3.17163842854397,
+                  "up_only": 552,
+                  "down_only": 331,
+                  "dual": 38,
+                  "direction_n": 9723,
+                  "direction_correct_event": 124,
+                  "coverage": 337326
+                },
+                "振幅比≥2": {
+                  "n": 34300,
+                  "hits": 775,
+                  "precision": 0.02259475218658892,
+                  "recall": 0.27078965758211043,
+                  "base": 0.008484374166236815,
+                  "lift": 2.663101808558104,
+                  "up_only": 457,
+                  "down_only": 286,
+                  "dual": 32,
+                  "direction_n": 9946,
+                  "direction_correct_event": 118,
+                  "coverage": 337326
+                },
+                "壓縮≤0.65且量比≥1.8": {
+                  "n": 2479,
+                  "hits": 32,
+                  "precision": 0.01290843081887858,
+                  "recall": 0.011180992313067784,
+                  "base": 0.008484374166236815,
+                  "lift": 1.5214358261387266,
+                  "up_only": 11,
+                  "down_only": 19,
+                  "dual": 2,
+                  "direction_n": 847,
+                  "direction_correct_event": 6,
+                  "coverage": 337326
+                },
+                "一致方向突破": {
+                  "n": 30078,
+                  "hits": 405,
+                  "precision": 0.013464991023339317,
+                  "recall": 0.14150943396226415,
+                  "base": 0.008484374166236815,
+                  "lift": 1.5870340887277983,
+                  "up_only": 238,
+                  "down_only": 154,
+                  "dual": 13,
+                  "direction_n": 30078,
+                  "direction_correct_event": 237,
+                  "coverage": 337326
+                },
+                "相對BTC偏離≥2%": {
+                  "n": 10681,
+                  "hits": 955,
+                  "precision": 0.08941110382922947,
+                  "recall": 0.3336827393431167,
+                  "base": 0.008484374166236815,
+                  "lift": 10.538326348811552,
+                  "up_only": 560,
+                  "down_only": 364,
+                  "dual": 31,
+                  "direction_n": 3634,
+                  "direction_correct_event": 146,
+                  "coverage": 337326
+                },
+                "高分≥50": {
+                  "n": 9717,
+                  "hits": 486,
+                  "precision": 0.050015436863229394,
+                  "recall": 0.16981132075471697,
+                  "base": 0.008484374166236815,
+                  "lift": 5.895006029114507,
+                  "up_only": 282,
+                  "down_only": 173,
+                  "dual": 31,
+                  "direction_n": 6899,
+                  "direction_correct_event": 109,
+                  "coverage": 337326
+                },
+                "高分≥60": {
+                  "n": 5193,
+                  "hits": 291,
+                  "precision": 0.0560369728480647,
+                  "recall": 0.10167714884696016,
+                  "base": 0.008484374166236815,
+                  "lift": 6.604726730589194,
+                  "up_only": 164,
+                  "down_only": 108,
+                  "dual": 19,
+                  "direction_n": 4405,
+                  "direction_correct_event": 88,
+                  "coverage": 337326
+                },
+                "高分≥70": {
+                  "n": 2800,
+                  "hits": 118,
+                  "precision": 0.04214285714285714,
+                  "recall": 0.04122990915443746,
+                  "base": 0.008484374166236815,
+                  "lift": 4.967114405510632,
+                  "up_only": 68,
+                  "down_only": 41,
+                  "dual": 9,
+                  "direction_n": 2595,
+                  "direction_correct_event": 66,
+                  "coverage": 337326
+                },
+                "高分≥60且嚴格未異動": {
+                  "n": 3405,
+                  "hits": 35,
+                  "precision": 0.010279001468428781,
+                  "recall": 0.01222921034241789,
+                  "base": 0.008484374166236815,
+                  "lift": 1.211521470768416,
+                  "up_only": 19,
+                  "down_only": 14,
+                  "dual": 2,
+                  "direction_n": 2999,
+                  "direction_correct_event": 23,
+                  "coverage": 337326
+                },
+                "主動買賣失衡≥0.35": {
+                  "coverage": 0,
+                  "n": 0,
+                  "hits": 0,
+                  "precision": null,
+                  "base": null
+                },
+                "失衡≥0.35且量比≥2": {
+                  "coverage": 0,
+                  "n": 0,
+                  "hits": 0,
+                  "precision": null,
+                  "base": null
+                },
+                "成交筆數比≥2": {
+                  "coverage": 0,
+                  "n": 0,
+                  "hits": 0,
+                  "precision": null,
+                  "base": null
+                },
+                "已結算等值8h費率絕對值≥0.08%": {
+                  "coverage": 0,
+                  "n": 0,
+                  "hits": 0,
+                  "precision": null,
+                  "base": null
+                },
+                "OI一小時增減絕對值≥5%且量比≥2": {
+                  "coverage": 0,
+                  "n": 0,
+                  "hits": 0,
+                  "precision": null,
+                  "base": null
+                }
+              }
+            },
+            "validation": {
+              "n": 150139,
+              "symbols": 115,
+              "baseline": {
+                "n": 150139,
+                "hits": 4235,
+                "precision": 0.028207194666275918,
+                "recall": 1.0,
+                "base": 0.028207194666275918,
+                "lift": 1.0,
+                "up_only": 1767,
+                "down_only": 2437,
+                "dual": 31,
+                "direction_n": 11355,
+                "direction_correct_event": 418
+              },
+              "rules": {
+                "全部樣本": {
+                  "n": 150139,
+                  "hits": 4235,
+                  "precision": 0.028207194666275918,
+                  "recall": 1.0,
+                  "base": 0.028207194666275918,
+                  "lift": 1.0,
+                  "up_only": 1767,
+                  "down_only": 2437,
+                  "dual": 31,
+                  "direction_n": 11355,
+                  "direction_correct_event": 418,
+                  "coverage": 150139
+                },
+                "嚴格未異動母體（補充比較）": {
+                  "n": 144411,
+                  "hits": 3302,
+                  "precision": 0.022865294195040544,
+                  "recall": 0.7796930342384888,
+                  "base": 0.028207194666275918,
+                  "lift": 0.8106192219950867,
+                  "up_only": 1249,
+                  "down_only": 2044,
+                  "dual": 9,
+                  "direction_n": 10118,
+                  "direction_correct_event": 240,
+                  "coverage": 150139
+                },
+                "量比≥2": {
+                  "n": 28908,
+                  "hits": 1476,
+                  "precision": 0.05105853051058531,
+                  "recall": 0.3485242030696576,
+                  "base": 0.028207194666275918,
+                  "lift": 1.810124371270075,
+                  "up_only": 653,
+                  "down_only": 807,
+                  "dual": 16,
+                  "direction_n": 5212,
+                  "direction_correct_event": 300,
+                  "coverage": 150139
+                },
+                "量比≥3": {
+                  "n": 15266,
+                  "hits": 947,
+                  "precision": 0.0620332765622953,
+                  "recall": 0.22361275088547816,
+                  "base": 0.028207194666275918,
+                  "lift": 2.1992004981786195,
+                  "up_only": 474,
+                  "down_only": 458,
+                  "dual": 15,
+                  "direction_n": 3364,
+                  "direction_correct_event": 223,
+                  "coverage": 150139
+                },
+                "振幅比≥2": {
+                  "n": 15279,
+                  "hits": 1029,
+                  "precision": 0.06734733948556842,
+                  "recall": 0.24297520661157024,
+                  "base": 0.028207194666275918,
+                  "lift": 2.3875943808792814,
+                  "up_only": 480,
+                  "down_only": 536,
+                  "dual": 13,
+                  "direction_n": 3523,
+                  "direction_correct_event": 263,
+                  "coverage": 150139
+                },
+                "壓縮≤0.65且量比≥1.8": {
+                  "n": 876,
+                  "hits": 12,
+                  "precision": 0.0136986301369863,
+                  "recall": 0.002833530106257379,
+                  "base": 0.028207194666275918,
+                  "lift": 0.48564312399928833,
+                  "up_only": 5,
+                  "down_only": 7,
+                  "dual": 0,
+                  "direction_n": 218,
+                  "direction_correct_event": 3,
+                  "coverage": 150139
+                },
+                "一致方向突破": {
+                  "n": 11355,
+                  "hits": 526,
+                  "precision": 0.046323205636283574,
+                  "recall": 0.12420306965761511,
+                  "base": 0.028207194666275918,
+                  "lift": 1.6422478798172324,
+                  "up_only": 204,
+                  "down_only": 319,
+                  "dual": 3,
+                  "direction_n": 11355,
+                  "direction_correct_event": 418,
+                  "coverage": 150139
+                },
+                "相對BTC偏離≥2%": {
+                  "n": 9360,
+                  "hits": 998,
+                  "precision": 0.10662393162393162,
+                  "recall": 0.23565525383707203,
+                  "base": 0.028207194666275918,
+                  "lift": 3.7800260850260847,
+                  "up_only": 560,
+                  "down_only": 421,
+                  "dual": 17,
+                  "direction_n": 2162,
+                  "direction_correct_event": 220,
+                  "coverage": 150139
+                },
+                "高分≥50": {
+                  "n": 4600,
+                  "hits": 538,
+                  "precision": 0.11695652173913043,
+                  "recall": 0.1270365997638725,
+                  "base": 0.028207194666275918,
+                  "lift": 4.146336533032185,
+                  "up_only": 295,
+                  "down_only": 232,
+                  "dual": 11,
+                  "direction_n": 2418,
+                  "direction_correct_event": 215,
+                  "coverage": 150139
+                },
+                "高分≥60": {
+                  "n": 2306,
+                  "hits": 364,
+                  "precision": 0.15784908933217692,
+                  "recall": 0.0859504132231405,
+                  "base": 0.028207194666275918,
+                  "lift": 5.596057715051644,
+                  "up_only": 197,
+                  "down_only": 161,
+                  "dual": 6,
+                  "direction_n": 1514,
+                  "direction_correct_event": 172,
+                  "coverage": 150139
+                },
+                "高分≥70": {
+                  "n": 1070,
+                  "hits": 184,
+                  "precision": 0.17196261682242991,
+                  "recall": 0.04344746162927981,
+                  "base": 0.028207194666275918,
+                  "lift": 6.096409758465834,
+                  "up_only": 94,
+                  "down_only": 88,
+                  "dual": 2,
+                  "direction_n": 868,
+                  "direction_correct_event": 123,
+                  "coverage": 150139
+                },
+                "高分≥60且嚴格未異動": {
+                  "n": 1144,
+                  "hits": 74,
+                  "precision": 0.06468531468531469,
+                  "recall": 0.017473435655253836,
+                  "base": 0.028207194666275918,
+                  "lift": 2.2932204159476886,
+                  "up_only": 37,
+                  "down_only": 37,
+                  "dual": 0,
+                  "direction_n": 794,
+                  "direction_correct_event": 50,
+                  "coverage": 150139
+                },
+                "主動買賣失衡≥0.35": {
+                  "coverage": 0,
+                  "n": 0,
+                  "hits": 0,
+                  "precision": null,
+                  "base": null
+                },
+                "失衡≥0.35且量比≥2": {
+                  "coverage": 0,
+                  "n": 0,
+                  "hits": 0,
+                  "precision": null,
+                  "base": null
+                },
+                "成交筆數比≥2": {
+                  "coverage": 0,
+                  "n": 0,
+                  "hits": 0,
+                  "precision": null,
+                  "base": null
+                },
+                "已結算等值8h費率絕對值≥0.08%": {
+                  "coverage": 0,
+                  "n": 0,
+                  "hits": 0,
+                  "precision": null,
+                  "base": null
+                },
+                "OI一小時增減絕對值≥5%且量比≥2": {
+                  "coverage": 0,
+                  "n": 0,
+                  "hits": 0,
+                  "precision": null,
+                  "base": null
+                }
+              }
+            },
+            "test": {
+              "n": 150880,
+              "symbols": 115,
+              "baseline": {
+                "n": 150880,
+                "hits": 1492,
+                "precision": 0.009888653234358431,
+                "recall": 1.0,
+                "base": 0.009888653234358431,
+                "lift": 1.0,
+                "up_only": 1160,
+                "down_only": 325,
+                "dual": 7,
+                "direction_n": 12326,
+                "direction_correct_event": 110
+              },
+              "rules": {
+                "全部樣本": {
+                  "n": 150880,
+                  "hits": 1492,
+                  "precision": 0.009888653234358431,
+                  "recall": 1.0,
+                  "base": 0.009888653234358431,
+                  "lift": 1.0,
+                  "up_only": 1160,
+                  "down_only": 325,
+                  "dual": 7,
+                  "direction_n": 12326,
+                  "direction_correct_event": 110,
+                  "coverage": 150880
+                },
+                "嚴格未異動母體（補充比較）": {
+                  "n": 148694,
+                  "hits": 1128,
+                  "precision": 0.007586049201716277,
+                  "recall": 0.7560321715817694,
+                  "base": 0.009888653234358431,
+                  "lift": 0.7671468522486272,
+                  "up_only": 971,
+                  "down_only": 157,
+                  "dual": 0,
+                  "direction_n": 11816,
+                  "direction_correct_event": 66,
+                  "coverage": 150880
+                },
+                "量比≥2": {
+                  "n": 30870,
+                  "hits": 651,
+                  "precision": 0.02108843537414966,
+                  "recall": 0.4363270777479893,
+                  "base": 0.009888653234358431,
+                  "lift": 2.132589228720979,
+                  "up_only": 460,
+                  "down_only": 184,
+                  "dual": 7,
+                  "direction_n": 6309,
+                  "direction_correct_event": 88,
+                  "coverage": 150880
+                },
+                "量比≥3": {
+                  "n": 16702,
+                  "hits": 502,
+                  "precision": 0.030056280684947912,
+                  "recall": 0.33646112600536193,
+                  "base": 0.009888653234358431,
+                  "lift": 3.039471601705724,
+                  "up_only": 342,
+                  "down_only": 153,
+                  "dual": 7,
+                  "direction_n": 4139,
+                  "direction_correct_event": 75,
+                  "coverage": 150880
+                },
+                "振幅比≥2": {
+                  "n": 14964,
+                  "hits": 365,
+                  "precision": 0.024391873830526597,
+                  "recall": 0.24463806970509383,
+                  "base": 0.009888653234358431,
+                  "lift": 2.46665276377336,
+                  "up_only": 249,
+                  "down_only": 111,
+                  "dual": 5,
+                  "direction_n": 4181,
+                  "direction_correct_event": 69,
+                  "coverage": 150880
+                },
+                "壓縮≤0.65且量比≥1.8": {
+                  "n": 1315,
+                  "hits": 7,
+                  "precision": 0.00532319391634981,
+                  "recall": 0.004691689008042895,
+                  "base": 0.009888653234358431,
+                  "lift": 0.5383133365273856,
+                  "up_only": 3,
+                  "down_only": 4,
+                  "dual": 0,
+                  "direction_n": 361,
+                  "direction_correct_event": 1,
+                  "coverage": 150880
+                },
+                "一致方向突破": {
+                  "n": 12326,
+                  "hits": 191,
+                  "precision": 0.015495700146032776,
+                  "recall": 0.12801608579088472,
+                  "base": 0.009888653234358431,
+                  "lift": 1.5670182560545745,
+                  "up_only": 144,
+                  "down_only": 41,
+                  "dual": 6,
+                  "direction_n": 12326,
+                  "direction_correct_event": 110,
+                  "coverage": 150880
+                },
+                "相對BTC偏離≥2%": {
+                  "n": 5320,
+                  "hits": 407,
+                  "precision": 0.07650375939849624,
+                  "recall": 0.2727882037533512,
+                  "base": 0.009888653234358431,
+                  "lift": 7.736519583140156,
+                  "up_only": 248,
+                  "down_only": 152,
+                  "dual": 7,
+                  "direction_n": 1534,
+                  "direction_correct_event": 67,
+                  "coverage": 150880
+                },
+                "高分≥50": {
+                  "n": 4405,
+                  "hits": 229,
+                  "precision": 0.051986379114642454,
+                  "recall": 0.153485254691689,
+                  "base": 0.009888653234358431,
+                  "lift": 5.257174853094674,
+                  "up_only": 149,
+                  "down_only": 74,
+                  "dual": 6,
+                  "direction_n": 2735,
+                  "direction_correct_event": 64,
+                  "coverage": 150880
+                },
+                "高分≥60": {
+                  "n": 2157,
+                  "hits": 132,
+                  "precision": 0.061196105702364396,
+                  "recall": 0.08847184986595175,
+                  "base": 0.009888653234358431,
+                  "lift": 6.188517713386555,
+                  "up_only": 79,
+                  "down_only": 48,
+                  "dual": 5,
+                  "direction_n": 1667,
+                  "direction_correct_event": 47,
+                  "coverage": 150880
+                },
+                "高分≥70": {
+                  "n": 933,
+                  "hits": 65,
+                  "precision": 0.06966773847802786,
+                  "recall": 0.0435656836461126,
+                  "base": 0.009888653234358431,
+                  "lift": 7.045220094882603,
+                  "up_only": 42,
+                  "down_only": 19,
+                  "dual": 4,
+                  "direction_n": 891,
+                  "direction_correct_event": 34,
+                  "coverage": 150880
+                },
+                "高分≥60且嚴格未異動": {
+                  "n": 1521,
+                  "hits": 22,
+                  "precision": 0.014464168310322156,
+                  "recall": 0.014745308310991957,
+                  "base": 0.009888653234358431,
+                  "lift": 1.4627035621055007,
+                  "up_only": 20,
+                  "down_only": 2,
+                  "dual": 0,
+                  "direction_n": 1277,
+                  "direction_correct_event": 16,
+                  "coverage": 150880
+                },
+                "主動買賣失衡≥0.35": {
+                  "coverage": 0,
+                  "n": 0,
+                  "hits": 0,
+                  "precision": null,
+                  "base": null
+                },
+                "失衡≥0.35且量比≥2": {
+                  "coverage": 0,
+                  "n": 0,
+                  "hits": 0,
+                  "precision": null,
+                  "base": null
+                },
+                "成交筆數比≥2": {
+                  "coverage": 0,
+                  "n": 0,
+                  "hits": 0,
+                  "precision": null,
+                  "base": null
+                },
+                "已結算等值8h費率絕對值≥0.08%": {
+                  "coverage": 0,
+                  "n": 0,
+                  "hits": 0,
+                  "precision": null,
+                  "base": null
+                },
+                "OI一小時增減絕對值≥5%且量比≥2": {
+                  "coverage": 0,
+                  "n": 0,
+                  "hits": 0,
+                  "precision": null,
+                  "base": null
+                }
+              },
+              "diagnostics": {
+                "strict_early_dedup": {
+                  "n": 1175,
+                  "hits": 16,
+                  "precision": 0.013617021276595745,
+                  "recall": 0.010723860589812333,
+                  "base": 0.009888653234358431,
+                  "lift": 1.3770349666305401,
+                  "up_only": 15,
+                  "down_only": 1,
+                  "dual": 0,
+                  "direction_n": 994,
+                  "direction_correct_event": 12
+                },
+                "all_high_dedup": {
+                  "n": 1332,
+                  "hits": 40,
+                  "precision": 0.03003003003003003,
+                  "recall": 0.02680965147453083,
+                  "base": 0.009888653234358431,
+                  "lift": 3.0368169778357443,
+                  "up_only": 32,
+                  "down_only": 7,
+                  "dual": 1,
+                  "direction_n": 1132,
+                  "direction_correct_event": 25
+                },
+                "strict_early_block_ci": [
+                  0.007100267644726407,
+                  0.01431266846361186,
+                  0.022964769647696476
+                ],
+                "top3_hits": 8,
+                "without_top3": {
+                  "n": 1470,
+                  "hits": 14,
+                  "precision": 0.009523809523809525,
+                  "recall": 0.010471204188481676,
+                  "base": 0.009098704268292682,
+                  "lift": 1.0467215158314636,
+                  "up_only": 13,
+                  "down_only": 1,
+                  "dual": 0,
+                  "direction_n": 1231,
+                  "direction_correct_event": 9
+                },
+                "regimes": {
+                  "BTC_up": {
+                    "n": 33925,
+                    "stat": {
+                      "n": 419,
+                      "hits": 6,
+                      "precision": 0.014319809069212411,
+                      "recall": 0.02097902097902098,
+                      "base": 0.00843036109064112,
+                      "lift": 1.6985997296259827,
+                      "up_only": 6,
+                      "down_only": 0,
+                      "dual": 0,
+                      "direction_n": 301,
+                      "direction_correct_event": 6
+                    }
+                  },
+                  "BTC_down": {
+                    "n": 9200,
+                    "stat": {
+                      "n": 97,
+                      "hits": 0,
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "base": 0.00923913043478261,
+                      "lift": 0.0,
+                      "up_only": 0,
+                      "down_only": 0,
+                      "dual": 0,
+                      "direction_n": 91,
+                      "direction_correct_event": 0
+                    }
+                  },
+                  "BTC_range": {
+                    "n": 107755,
+                    "stat": {
+                      "n": 1005,
+                      "hits": 16,
+                      "precision": 0.015920398009950248,
+                      "recall": 0.014272970561998216,
+                      "base": 0.01040322954851283,
+                      "lift": 1.5303322815006144,
+                      "up_only": 14,
+                      "down_only": 2,
+                      "dual": 0,
+                      "direction_n": 885,
+                      "direction_correct_event": 10
+                    }
+                  }
+                },
+                "secondary_threshold": 8,
+                "secondary": {
+                  "n": 1521,
+                  "hits": 60,
+                  "precision": 0.03944773175542406,
+                  "recall": 0.020060180541624874,
+                  "base": 0.01982370095440085,
+                  "lift": 1.989927705536069,
+                  "up_only": 50,
+                  "down_only": 10,
+                  "dual": 0,
+                  "direction_n": 1277,
+                  "direction_correct_event": 48
+                },
+                "paper": {
+                  "n": 1020,
+                  "gross_mean_pct": 0.09750531613826752,
+                  "cost_tiers": [
+                    {
+                      "round_trip_cost_pct": 0.2,
+                      "mean_pct": -0.10249470174312592,
+                      "positive_pct": 44.90196078431373,
+                      "delay_15m_mean_pct": -0.15214407444000244
+                    },
+                    {
+                      "round_trip_cost_pct": 0.4,
+                      "mean_pct": -0.30249473452568054,
+                      "positive_pct": 39.31372549019608,
+                      "delay_15m_mean_pct": -0.3521440923213959
+                    },
+                    {
+                      "round_trip_cost_pct": 0.6,
+                      "mean_pct": -0.5024946928024292,
+                      "positive_pct": 34.90196078431372,
+                      "delay_15m_mean_pct": -0.5521440505981445
+                    }
+                  ],
+                  "limitations": "Non-overlap per symbol only; gross close return minus assumed fee/slippage; excludes funding/borrow/depth/portfolio margin and fills. Not full strategy backtest."
+                }
+              }
+            }
+          }
+        }
+      },
+      "models": {
+        "status": "Only Binance model; OKX evaluated as common fixed rule on independent exchange."
+      }
+    },
+    {
+      "provider": "binance",
+      "label": "Binance Vision 歷史驗證",
+      "period": "2026-07-01–2026-11-30 UTC；測試段：2026年11月 UTC（July–Aug訓練，Sep–Oct驗證）",
+      "tested_symbols": 158,
+      "bars_total": 2335264,
+      "feature_rows": 2305408,
+      "funding_rows": 2305357,
+      "oi_rows": 100660,
+      "rule_results": {
+        "1h": {
+          "threshold_pct": 5,
+          "splits": {
+            "train": {
+              "n": 924330,
+              "symbols": 158,
+              "baseline": {
+                "n": 924330,
+                "hits": 8791,
+                "precision": 0.009510672595285234,
+                "recall": 1.0,
+                "base": 0.009510672595285234,
+                "lift": 1.0,
+                "up_only": 4824,
+                "down_only": 3761,
+                "dual": 206,
+                "direction_n": 75614,
+                "direction_correct_event": 846
+              },
+              "rules": {
+                "全部樣本": {
+                  "n": 924330,
+                  "hits": 8791,
+                  "precision": 0.009510672595285234,
+                  "recall": 1.0,
+                  "base": 0.009510672595285234,
+                  "lift": 1.0,
+                  "up_only": 4824,
+                  "down_only": 3761,
+                  "dual": 206,
+                  "direction_n": 75614,
+                  "direction_correct_event": 846,
+                  "coverage": 924330
+                },
+                "嚴格未異動母體（補充比較）": {
+                  "n": 910411,
+                  "hits": 5241,
+                  "precision": 0.005756740636921127,
+                  "recall": 0.5961779092253441,
+                  "base": 0.009510672595285234,
+                  "lift": 0.6052926939967359,
+                  "up_only": 3078,
+                  "down_only": 2125,
+                  "dual": 38,
+                  "direction_n": 72329,
+                  "direction_correct_event": 419,
+                  "coverage": 924330
+                },
+                "量比≥2": {
+                  "n": 173928,
+                  "hits": 4592,
+                  "precision": 0.026401729451267193,
+                  "recall": 0.5223524058696394,
+                  "base": 0.009510672595285234,
+                  "lift": 2.7760107591502448,
+                  "up_only": 2480,
+                  "down_only": 1952,
+                  "dual": 160,
+                  "direction_n": 39858,
+                  "direction_correct_event": 692,
+                  "coverage": 924330
+                },
+                "量比≥3": {
+                  "n": 89554,
+                  "hits": 3559,
+                  "precision": 0.03974138508609331,
+                  "recall": 0.4048458650892959,
+                  "base": 0.009510672595285234,
+                  "lift": 4.178609313687707,
+                  "up_only": 1896,
+                  "down_only": 1516,
+                  "dual": 147,
+                  "direction_n": 26074,
+                  "direction_correct_event": 608,
+                  "coverage": 924330
+                },
+                "振幅比≥2": {
+                  "n": 95463,
+                  "hits": 3031,
+                  "precision": 0.031750521144317694,
+                  "recall": 0.34478443863041747,
+                  "base": 0.009510672595285234,
+                  "lift": 3.338409647290089,
+                  "up_only": 1612,
+                  "down_only": 1286,
+                  "dual": 133,
+                  "direction_n": 28044,
+                  "direction_correct_event": 589,
+                  "coverage": 924330
+                },
+                "壓縮≤0.65且量比≥1.8": {
+                  "n": 7212,
+                  "hits": 53,
+                  "precision": 0.007348863006100943,
+                  "recall": 0.006028893186213173,
+                  "base": 0.009510672595285234,
+                  "lift": 0.7726964557421551,
+                  "up_only": 33,
+                  "down_only": 19,
+                  "dual": 1,
+                  "direction_n": 2268,
+                  "direction_correct_event": 19,
+                  "coverage": 924330
+                },
+                "一致方向突破": {
+                  "n": 75614,
+                  "hits": 1584,
+                  "precision": 0.02094850160023276,
+                  "recall": 0.1801842793766352,
+                  "base": 0.009510672595285234,
+                  "lift": 2.2026309275558122,
+                  "up_only": 814,
+                  "down_only": 702,
+                  "dual": 68,
+                  "direction_n": 75614,
+                  "direction_correct_event": 846,
+                  "coverage": 924330
+                },
+                "相對BTC偏離≥2%": {
+                  "n": 32251,
+                  "hits": 3667,
+                  "precision": 0.11370190071625685,
+                  "recall": 0.41713115686497554,
+                  "base": 0.009510672595285234,
+                  "lift": 11.955190295649835,
+                  "up_only": 1881,
+                  "down_only": 1632,
+                  "dual": 154,
+                  "direction_n": 10835,
+                  "direction_correct_event": 617,
+                  "coverage": 924330
+                },
+                "高分≥50": {
+                  "n": 28281,
+                  "hits": 2062,
+                  "precision": 0.07291114175594922,
+                  "recall": 0.23455807075418042,
+                  "base": 0.009510672595285234,
+                  "lift": 7.6662445295502835,
+                  "up_only": 1049,
+                  "down_only": 903,
+                  "dual": 110,
+                  "direction_n": 19190,
+                  "direction_correct_event": 565,
+                  "coverage": 924330
+                },
+                "高分≥60": {
+                  "n": 14357,
+                  "hits": 1268,
+                  "precision": 0.08831928675907223,
+                  "recall": 0.1442384256626095,
+                  "base": 0.009510672595285234,
+                  "lift": 9.286334470482679,
+                  "up_only": 637,
+                  "down_only": 551,
+                  "dual": 80,
+                  "direction_n": 12304,
+                  "direction_correct_event": 472,
+                  "coverage": 924330
+                },
+                "高分≥70": {
+                  "n": 7202,
+                  "hits": 632,
+                  "precision": 0.08775340183282422,
+                  "recall": 0.07189170742805141,
+                  "base": 0.009510672595285234,
+                  "lift": 9.226834480279196,
+                  "up_only": 333,
+                  "down_only": 247,
+                  "dual": 52,
+                  "direction_n": 6969,
+                  "direction_correct_event": 352,
+                  "coverage": 924330
+                },
+                "高分≥60且嚴格未異動": {
+                  "n": 10927,
+                  "hits": 197,
+                  "precision": 0.018028736158140386,
+                  "recall": 0.022409282220452735,
+                  "base": 0.009510672595285234,
+                  "lift": 1.8956320888469915,
+                  "up_only": 142,
+                  "down_only": 53,
+                  "dual": 2,
+                  "direction_n": 10109,
+                  "direction_correct_event": 149,
+                  "coverage": 924330
+                },
+                "主動買賣失衡≥0.35": {
+                  "n": 196875,
+                  "hits": 457,
+                  "precision": 0.0023212698412698415,
+                  "recall": 0.05198498464338528,
+                  "base": 0.009510672595285234,
+                  "lift": 0.24406999799578574,
+                  "up_only": 299,
+                  "down_only": 157,
+                  "dual": 1,
+                  "direction_n": 18762,
+                  "direction_correct_event": 60,
+                  "coverage": 924330
+                },
+                "失衡≥0.35且量比≥2": {
+                  "n": 35779,
+                  "hits": 152,
+                  "precision": 0.004248302076637134,
+                  "recall": 0.017290410647252872,
+                  "base": 0.009510672595285234,
+                  "lift": 0.4466878692410422,
+                  "up_only": 113,
+                  "down_only": 39,
+                  "dual": 0,
+                  "direction_n": 9202,
+                  "direction_correct_event": 41,
+                  "coverage": 924330
+                },
+                "成交筆數比≥2": {
+                  "n": 115005,
+                  "hits": 4193,
+                  "precision": 0.03645928437894005,
+                  "recall": 0.4769650779206006,
+                  "base": 0.009510672595285234,
+                  "lift": 3.833512720962991,
+                  "up_only": 2255,
+                  "down_only": 1780,
+                  "dual": 158,
+                  "direction_n": 28700,
+                  "direction_correct_event": 650,
+                  "coverage": 924330
+                },
+                "已結算等值8h費率絕對值≥0.08%": {
+                  "n": 20711,
+                  "hits": 1637,
+                  "precision": 0.07904012360581333,
+                  "recall": 0.1863403528742174,
+                  "base": 0.009504335643151956,
+                  "lift": 8.31621762671683,
+                  "up_only": 883,
+                  "down_only": 701,
+                  "dual": 53,
+                  "direction_n": 1732,
+                  "direction_correct_event": 95,
+                  "coverage": 924315
+                },
+                "OI一小時增減絕對值≥5%且量比≥2": {
+                  "coverage": 0,
+                  "n": 0,
+                  "hits": 0,
+                  "precision": null,
+                  "base": null
+                }
+              }
+            },
+            "validation": {
+              "n": 923984,
+              "symbols": 158,
+              "baseline": {
+                "n": 923984,
+                "hits": 12609,
+                "precision": 0.013646340196367037,
+                "recall": 1.0,
+                "base": 0.013646340196367037,
+                "lift": 1.0,
+                "up_only": 6275,
+                "down_only": 6186,
+                "dual": 148,
+                "direction_n": 85480,
+                "direction_correct_event": 1564
+              },
+              "rules": {
+                "全部樣本": {
+                  "n": 923984,
+                  "hits": 12609,
+                  "precision": 0.013646340196367037,
+                  "recall": 1.0,
+                  "base": 0.013646340196367037,
+                  "lift": 1.0,
+                  "up_only": 6275,
+                  "down_only": 6186,
+                  "dual": 148,
+                  "direction_n": 85480,
+                  "direction_correct_event": 1564,
+                  "coverage": 923984
+                },
+                "嚴格未異動母體（補充比較）": {
+                  "n": 904547,
+                  "hits": 8881,
+                  "precision": 0.009818174180003914,
+                  "recall": 0.704338171147593,
+                  "base": 0.013646340196367037,
+                  "lift": 0.7194730630134615,
+                  "up_only": 4343,
+                  "down_only": 4511,
+                  "dual": 27,
+                  "direction_n": 80409,
+                  "direction_correct_event": 1061,
+                  "coverage": 923984
+                },
+                "量比≥2": {
+                  "n": 164388,
+                  "hits": 5919,
+                  "precision": 0.036006277830498576,
+                  "recall": 0.4694266000475851,
+                  "base": 0.013646340196367037,
+                  "lift": 2.6385299877020696,
+                  "up_only": 3204,
+                  "down_only": 2593,
+                  "dual": 122,
+                  "direction_n": 41336,
+                  "direction_correct_event": 1247,
+                  "coverage": 923984
+                },
+                "量比≥3": {
+                  "n": 83279,
+                  "hits": 4435,
+                  "precision": 0.05325472207879538,
+                  "recall": 0.3517328892061226,
+                  "base": 0.013646340196367037,
+                  "lift": 3.9024911670436726,
+                  "up_only": 2391,
+                  "down_only": 1933,
+                  "dual": 111,
+                  "direction_n": 26217,
+                  "direction_correct_event": 1005,
+                  "coverage": 923984
+                },
+                "振幅比≥2": {
+                  "n": 90662,
+                  "hits": 4016,
+                  "precision": 0.044296397608700445,
+                  "recall": 0.3185026568324213,
+                  "base": 0.013646340196367037,
+                  "lift": 3.246027650731816,
+                  "up_only": 2177,
+                  "down_only": 1733,
+                  "dual": 106,
+                  "direction_n": 28198,
+                  "direction_correct_event": 1031,
+                  "coverage": 923984
+                },
+                "壓縮≤0.65且量比≥1.8": {
+                  "n": 5837,
+                  "hits": 75,
+                  "precision": 0.012849066301182113,
+                  "recall": 0.005948132286462051,
+                  "base": 0.013646340196367037,
+                  "lift": 0.9415759915323542,
+                  "up_only": 44,
+                  "down_only": 31,
+                  "dual": 0,
+                  "direction_n": 2169,
+                  "direction_correct_event": 18,
+                  "coverage": 923984
+                },
+                "一致方向突破": {
+                  "n": 85480,
+                  "hits": 2219,
+                  "precision": 0.02595928872250819,
+                  "recall": 0.17598540724879055,
+                  "base": 0.013646340196367037,
+                  "lift": 1.9022894306430331,
+                  "up_only": 1110,
+                  "down_only": 1052,
+                  "dual": 57,
+                  "direction_n": 85480,
+                  "direction_correct_event": 1564,
+                  "coverage": 923984
+                },
+                "相對BTC偏離≥2%": {
+                  "n": 40790,
+                  "hits": 4048,
+                  "precision": 0.09924000980632508,
+                  "recall": 0.32104052660797844,
+                  "base": 0.013646340196367037,
+                  "lift": 7.272280214203146,
+                  "up_only": 2237,
+                  "down_only": 1692,
+                  "dual": 119,
+                  "direction_n": 14610,
+                  "direction_correct_event": 855,
+                  "coverage": 923984
+                },
+                "高分≥50": {
+                  "n": 27721,
+                  "hits": 2527,
+                  "precision": 0.09115832762165867,
+                  "recall": 0.20041240383852804,
+                  "base": 0.013646340196367037,
+                  "lift": 6.680056799839056,
+                  "up_only": 1316,
+                  "down_only": 1115,
+                  "dual": 96,
+                  "direction_n": 19407,
+                  "direction_correct_event": 913,
+                  "coverage": 923984
+                },
+                "高分≥60": {
+                  "n": 14339,
+                  "hits": 1634,
+                  "precision": 0.11395494804379663,
+                  "recall": 0.12958997541438655,
+                  "base": 0.013646340196367037,
+                  "lift": 8.350586780339391,
+                  "up_only": 830,
+                  "down_only": 726,
+                  "dual": 78,
+                  "direction_n": 12335,
+                  "direction_correct_event": 742,
+                  "coverage": 923984
+                },
+                "高分≥70": {
+                  "n": 7439,
+                  "hits": 874,
+                  "precision": 0.11748890979970426,
+                  "recall": 0.06931556824490444,
+                  "base": 0.013646340196367037,
+                  "lift": 8.609554511251483,
+                  "up_only": 444,
+                  "down_only": 389,
+                  "dual": 41,
+                  "direction_n": 7327,
+                  "direction_correct_event": 538,
+                  "coverage": 923984
+                },
+                "高分≥60且嚴格未異動": {
+                  "n": 8928,
+                  "hits": 390,
+                  "precision": 0.043682795698924734,
+                  "recall": 0.030930287889602663,
+                  "base": 0.013646340196367037,
+                  "lift": 3.2010630740800434,
+                  "up_only": 184,
+                  "down_only": 203,
+                  "dual": 3,
+                  "direction_n": 8515,
+                  "direction_correct_event": 329,
+                  "coverage": 923984
+                },
+                "主動買賣失衡≥0.35": {
+                  "n": 157197,
+                  "hits": 919,
+                  "precision": 0.005846167547726737,
+                  "recall": 0.07288444761678166,
+                  "base": 0.013646340196367037,
+                  "lift": 0.4284055258481039,
+                  "up_only": 372,
+                  "down_only": 546,
+                  "dual": 1,
+                  "direction_n": 18268,
+                  "direction_correct_event": 202,
+                  "coverage": 923984
+                },
+                "失衡≥0.35且量比≥2": {
+                  "n": 29679,
+                  "hits": 332,
+                  "precision": 0.01118636072643957,
+                  "recall": 0.026330398921405346,
+                  "base": 0.013646340196367037,
+                  "lift": 0.8197333911855451,
+                  "up_only": 139,
+                  "down_only": 193,
+                  "dual": 0,
+                  "direction_n": 8230,
+                  "direction_correct_event": 133,
+                  "coverage": 923984
+                },
+                "成交筆數比≥2": {
+                  "n": 110551,
+                  "hits": 5284,
+                  "precision": 0.04779694439670378,
+                  "recall": 0.41906574668887303,
+                  "base": 0.013646340196367037,
+                  "lift": 3.502546742124193,
+                  "up_only": 2879,
+                  "down_only": 2283,
+                  "dual": 122,
+                  "direction_n": 29224,
+                  "direction_correct_event": 1097,
+                  "coverage": 923984
+                },
+                "已結算等值8h費率絕對值≥0.08%": {
+                  "n": 13820,
+                  "hits": 1538,
+                  "precision": 0.11128798842257598,
+                  "recall": 0.12197636608771513,
+                  "base": 0.01364676851145348,
+                  "lift": 8.154896767624807,
+                  "up_only": 867,
+                  "down_only": 631,
+                  "dual": 40,
+                  "direction_n": 1154,
+                  "direction_correct_event": 93,
+                  "coverage": 923955
+                },
+                "OI一小時增減絕對值≥5%且量比≥2": {
+                  "coverage": 0,
+                  "n": 0,
+                  "hits": 0,
+                  "precision": null,
+                  "base": null
+                }
+              }
+            },
+            "test": {
+              "n": 453776,
+              "symbols": 158,
+              "baseline": {
+                "n": 453776,
+                "hits": 5689,
+                "precision": 0.012537022671979127,
+                "recall": 1.0,
+                "base": 0.012537022671979127,
+                "lift": 1.0,
+                "up_only": 2738,
+                "down_only": 2802,
+                "dual": 149,
+                "direction_n": 39212,
+                "direction_correct_event": 673
+              },
+              "rules": {
+                "全部樣本": {
+                  "n": 453776,
+                  "hits": 5689,
+                  "precision": 0.012537022671979127,
+                  "recall": 1.0,
+                  "base": 0.012537022671979127,
+                  "lift": 1.0,
+                  "up_only": 2738,
+                  "down_only": 2802,
+                  "dual": 149,
+                  "direction_n": 39212,
+                  "direction_correct_event": 673,
+                  "coverage": 453776
+                },
+                "嚴格未異動母體（補充比較）": {
+                  "n": 444907,
+                  "hits": 3657,
+                  "precision": 0.008219695352062342,
+                  "recall": 0.6428194761821058,
+                  "base": 0.012537022671979127,
+                  "lift": 0.6556337630651153,
+                  "up_only": 1739,
+                  "down_only": 1902,
+                  "dual": 16,
+                  "direction_n": 36745,
+                  "direction_correct_event": 460,
+                  "coverage": 453776
+                },
+                "量比≥2": {
+                  "n": 78731,
+                  "hits": 2534,
+                  "precision": 0.03218554317867168,
+                  "recall": 0.44542098787133066,
+                  "base": 0.012537022671979127,
+                  "lift": 2.5672397682272665,
+                  "up_only": 1156,
+                  "down_only": 1268,
+                  "dual": 110,
+                  "direction_n": 18028,
+                  "direction_correct_event": 496,
+                  "coverage": 453776
+                },
+                "量比≥3": {
+                  "n": 38722,
+                  "hits": 1905,
+                  "precision": 0.04919683900624968,
+                  "recall": 0.3348567410792758,
+                  "base": 0.012537022671979127,
+                  "lift": 3.9241245942872127,
+                  "up_only": 851,
+                  "down_only": 951,
+                  "dual": 103,
+                  "direction_n": 11395,
+                  "direction_correct_event": 395,
+                  "coverage": 453776
+                },
+                "振幅比≥2": {
+                  "n": 44766,
+                  "hits": 1758,
+                  "precision": 0.03927087521779922,
+                  "recall": 0.3090174020038671,
+                  "base": 0.012537022671979127,
+                  "lift": 3.132392454356136,
+                  "up_only": 793,
+                  "down_only": 859,
+                  "dual": 106,
+                  "direction_n": 12692,
+                  "direction_correct_event": 401,
+                  "coverage": 453776
+                },
+                "壓縮≤0.65且量比≥1.8": {
+                  "n": 2299,
+                  "hits": 37,
+                  "precision": 0.016093953892996955,
+                  "recall": 0.006503779223062049,
+                  "base": 0.012537022671979127,
+                  "lift": 1.283714189092738,
+                  "up_only": 12,
+                  "down_only": 24,
+                  "dual": 1,
+                  "direction_n": 785,
+                  "direction_correct_event": 17,
+                  "coverage": 453776
+                },
+                "一致方向突破": {
+                  "n": 39212,
+                  "hits": 999,
+                  "precision": 0.02547689482811384,
+                  "recall": 0.17560203902267535,
+                  "base": 0.012537022671979127,
+                  "lift": 2.0321327874006303,
+                  "up_only": 396,
+                  "down_only": 551,
+                  "dual": 52,
+                  "direction_n": 39212,
+                  "direction_correct_event": 673,
+                  "coverage": 453776
+                },
+                "相對BTC偏離≥2%": {
+                  "n": 13292,
+                  "hits": 1964,
+                  "precision": 0.14775804995486005,
+                  "recall": 0.34522763227280717,
+                  "base": 0.012537022671979127,
+                  "lift": 11.785736838867388,
+                  "up_only": 992,
+                  "down_only": 846,
+                  "dual": 126,
+                  "direction_n": 4205,
+                  "direction_correct_event": 303,
+                  "coverage": 453776
+                },
+                "高分≥50": {
+                  "n": 12244,
+                  "hits": 1169,
+                  "precision": 0.09547533485788957,
+                  "recall": 0.20548426788539287,
+                  "base": 0.012537022671979127,
+                  "lift": 7.615471181310195,
+                  "up_only": 511,
+                  "down_only": 563,
+                  "dual": 95,
+                  "direction_n": 8310,
+                  "direction_correct_event": 333,
+                  "coverage": 453776
+                },
+                "高分≥60": {
+                  "n": 6561,
+                  "hits": 749,
+                  "precision": 0.11415942691662856,
+                  "recall": 0.13165758481279663,
+                  "base": 0.012537022671979127,
+                  "lift": 9.10578451547197,
+                  "up_only": 304,
+                  "down_only": 369,
+                  "dual": 76,
+                  "direction_n": 5354,
+                  "direction_correct_event": 248,
+                  "coverage": 453776
+                },
+                "高分≥70": {
+                  "n": 3467,
+                  "hits": 305,
+                  "precision": 0.08797231035477358,
+                  "recall": 0.05361223413605203,
+                  "base": 0.012537022671979127,
+                  "lift": 7.017001775979563,
+                  "up_only": 128,
+                  "down_only": 138,
+                  "dual": 39,
+                  "direction_n": 3177,
+                  "direction_correct_event": 168,
+                  "coverage": 453776
+                },
+                "高分≥60且嚴格未異動": {
+                  "n": 4169,
+                  "hits": 129,
+                  "precision": 0.030942672103621973,
+                  "recall": 0.022675338372297415,
+                  "base": 0.012537022671979127,
+                  "lift": 2.468103704779955,
+                  "up_only": 37,
+                  "down_only": 91,
+                  "dual": 1,
+                  "direction_n": 3591,
+                  "direction_correct_event": 105,
+                  "coverage": 453776
+                },
+                "主動買賣失衡≥0.35": {
+                  "n": 72633,
+                  "hits": 339,
+                  "precision": 0.004667299987608938,
+                  "recall": 0.05958867990859554,
+                  "base": 0.012537022671979127,
+                  "lift": 0.3722813709223472,
+                  "up_only": 161,
+                  "down_only": 176,
+                  "dual": 2,
+                  "direction_n": 7319,
+                  "direction_correct_event": 50,
+                  "coverage": 453776
+                },
+                "失衡≥0.35且量比≥2": {
+                  "n": 12154,
+                  "hits": 115,
+                  "precision": 0.009461905545499425,
+                  "recall": 0.02021444893654421,
+                  "base": 0.012537022671979127,
+                  "lift": 0.7547171121136486,
+                  "up_only": 49,
+                  "down_only": 65,
+                  "dual": 1,
+                  "direction_n": 3005,
+                  "direction_correct_event": 40,
+                  "coverage": 453776
+                },
+                "成交筆數比≥2": {
+                  "n": 51924,
+                  "hits": 2285,
+                  "precision": 0.044006625067406206,
+                  "recall": 0.40165231147829145,
+                  "base": 0.012537022671979127,
+                  "lift": 3.510133643274269,
+                  "up_only": 1038,
+                  "down_only": 1137,
+                  "dual": 110,
+                  "direction_n": 12737,
+                  "direction_correct_event": 439,
+                  "coverage": 453776
+                },
+                "已結算等值8h費率絕對值≥0.08%": {
+                  "n": 14783,
+                  "hits": 1423,
+                  "precision": 0.09625921666779409,
+                  "recall": 0.250219799542817,
+                  "base": 0.012532808543554099,
+                  "lift": 7.68057824654972,
+                  "up_only": 750,
+                  "down_only": 621,
+                  "dual": 52,
+                  "direction_n": 1271,
+                  "direction_correct_event": 100,
+                  "coverage": 453769
+                },
+                "OI一小時增減絕對值≥5%且量比≥2": {
+                  "n": 172,
+                  "hits": 47,
+                  "precision": 0.27325581395348836,
+                  "recall": 0.048304213771839674,
+                  "base": 0.009683037269244165,
+                  "lift": 28.220051865484358,
+                  "up_only": 21,
+                  "down_only": 23,
+                  "dual": 3,
+                  "direction_n": 16,
+                  "direction_correct_event": 3,
+                  "coverage": 100485
+                }
+              },
+              "diagnostics": {
+                "strict_early_dedup": {
+                  "n": 3645,
+                  "hits": 100,
+                  "precision": 0.027434842249657063,
+                  "recall": 0.017577781683951486,
+                  "base": 0.012537022671979127,
+                  "lift": 2.1883060250800463,
+                  "up_only": 30,
+                  "down_only": 69,
+                  "dual": 1,
+                  "direction_n": 3180,
+                  "direction_correct_event": 81
+                },
+                "all_high_dedup": {
+                  "n": 4756,
+                  "hits": 355,
+                  "precision": 0.07464255677039529,
+                  "recall": 0.06240112497802777,
+                  "base": 0.012537022671979127,
+                  "lift": 5.95377058200789,
+                  "up_only": 140,
+                  "down_only": 182,
+                  "dual": 33,
+                  "direction_n": 4085,
+                  "direction_correct_event": 154
+                },
+                "strict_early_block_ci": [
+                  0.013545645842910582,
+                  0.029834407818085797,
+                  0.060415777301855496
+                ],
+                "top3_hits": 12,
+                "without_top3": {
+                  "n": 4074,
+                  "hits": 117,
+                  "precision": 0.028718703976435934,
+                  "recall": 0.02134257570229843,
+                  "base": 0.012314673375864858,
+                  "lift": 2.332071919399894,
+                  "up_only": 30,
+                  "down_only": 86,
+                  "dual": 1,
+                  "direction_n": 3509,
+                  "direction_correct_event": 97
+                },
+                "regimes": {
+                  "BTC_up": {
+                    "n": 27176,
+                    "stat": {
+                      "n": 391,
+                      "hits": 5,
+                      "precision": 0.01278772378516624,
+                      "recall": 0.022935779816513763,
+                      "base": 0.008021783926994408,
+                      "lift": 1.5941246861728335,
+                      "up_only": 4,
+                      "down_only": 1,
+                      "dual": 0,
+                      "direction_n": 236,
+                      "direction_correct_event": 3
+                    }
+                  },
+                  "BTC_down": {
+                    "n": 82318,
+                    "stat": {
+                      "n": 1195,
+                      "hits": 19,
+                      "precision": 0.015899581589958158,
+                      "recall": 0.012163892445582587,
+                      "base": 0.01897519376078136,
+                      "lift": 0.8379140571844915,
+                      "up_only": 6,
+                      "down_only": 13,
+                      "dual": 0,
+                      "direction_n": 1082,
+                      "direction_correct_event": 15
+                    }
+                  },
+                  "BTC_range": {
+                    "n": 344282,
+                    "stat": {
+                      "n": 2583,
+                      "hits": 105,
+                      "precision": 0.04065040650406504,
+                      "recall": 0.02686108979278588,
+                      "base": 0.01135406440069478,
+                      "lift": 3.5802515354393756,
+                      "up_only": 27,
+                      "down_only": 77,
+                      "dual": 1,
+                      "direction_n": 2273,
+                      "direction_correct_event": 87
+                    }
+                  }
+                },
+                "secondary_threshold": 3,
+                "secondary": {
+                  "n": 4169,
+                  "hits": 560,
+                  "precision": 0.13432477812425042,
+                  "recall": 0.02747387528823039,
+                  "base": 0.04491863827086492,
+                  "lift": 2.990401830844815,
+                  "up_only": 187,
+                  "down_only": 370,
+                  "dual": 3,
+                  "direction_n": 3591,
+                  "direction_correct_event": 355
+                },
+                "paper": {
+                  "n": 3211,
+                  "gross_mean_pct": -0.07660339027643204,
+                  "cost_tiers": [
+                    {
+                      "round_trip_cost_pct": 0.2,
+                      "mean_pct": -0.27660343050956726,
+                      "positive_pct": 35.65867331049517,
+                      "delay_15m_mean_pct": -0.14565877616405487
+                    },
+                    {
+                      "round_trip_cost_pct": 0.4,
+                      "mean_pct": -0.4766034185886383,
+                      "positive_pct": 29.679227654936156,
+                      "delay_15m_mean_pct": -0.3456587493419647
+                    },
+                    {
+                      "round_trip_cost_pct": 0.6,
+                      "mean_pct": -0.6766034960746765,
+                      "positive_pct": 24.229212083463096,
+                      "delay_15m_mean_pct": -0.5456587672233582
+                    }
+                  ],
+                  "limitations": "Non-overlap per symbol only; gross close return minus assumed fee/slippage; excludes funding/borrow/depth/portfolio margin and fills. Not full strategy backtest."
+                }
+              }
+            }
+          }
+        },
+        "4h": {
+          "threshold_pct": 10,
+          "splits": {
+            "train": {
+              "n": 922434,
+              "symbols": 158,
+              "baseline": {
+                "n": 922434,
+                "hits": 9911,
+                "precision": 0.010744400141365127,
+                "recall": 1.0,
+                "base": 0.010744400141365127,
+                "lift": 1.0,
+                "up_only": 5977,
+                "down_only": 3716,
+                "dual": 218,
+                "direction_n": 75520,
+                "direction_correct_event": 874
+              },
+              "rules": {
+                "全部樣本": {
+                  "n": 922434,
+                  "hits": 9911,
+                  "precision": 0.010744400141365127,
+                  "recall": 1.0,
+                  "base": 0.010744400141365127,
+                  "lift": 1.0,
+                  "up_only": 5977,
+                  "down_only": 3716,
+                  "dual": 218,
+                  "direction_n": 75520,
+                  "direction_correct_event": 874,
+                  "coverage": 922434
+                },
+                "嚴格未異動母體（補充比較）": {
+                  "n": 908532,
+                  "hits": 6801,
+                  "precision": 0.0074857022097185345,
+                  "recall": 0.6862072444758349,
+                  "base": 0.010744400141365127,
+                  "lift": 0.6967073183452231,
+                  "up_only": 4313,
+                  "down_only": 2411,
+                  "dual": 77,
+                  "direction_n": 72242,
+                  "direction_correct_event": 488,
+                  "coverage": 922434
+                },
+                "量比≥2": {
+                  "n": 173804,
+                  "hits": 4431,
+                  "precision": 0.025494234885273068,
+                  "recall": 0.44707900312783777,
+                  "base": 0.010744400141365127,
+                  "lift": 2.372792761796184,
+                  "up_only": 2681,
+                  "down_only": 1626,
+                  "dual": 124,
+                  "direction_n": 39821,
+                  "direction_correct_event": 678,
+                  "coverage": 922434
+                },
+                "量比≥3": {
+                  "n": 89493,
+                  "hits": 3194,
+                  "precision": 0.03568994223011856,
+                  "recall": 0.32226818686308145,
+                  "base": 0.010744400141365127,
+                  "lift": 3.321724969336816,
+                  "up_only": 1949,
+                  "down_only": 1142,
+                  "dual": 103,
+                  "direction_n": 26050,
+                  "direction_correct_event": 570,
+                  "coverage": 922434
+                },
+                "振幅比≥2": {
+                  "n": 95408,
+                  "hits": 2702,
+                  "precision": 0.028320476270333725,
+                  "recall": 0.2726263747351428,
+                  "base": 0.010744400141365127,
+                  "lift": 2.635835960846435,
+                  "up_only": 1691,
+                  "down_only": 913,
+                  "dual": 98,
+                  "direction_n": 28020,
+                  "direction_correct_event": 539,
+                  "coverage": 922434
+                },
+                "壓縮≤0.65且量比≥1.8": {
+                  "n": 7201,
+                  "hits": 41,
+                  "precision": 0.005693653659213998,
+                  "recall": 0.004136817677328221,
+                  "base": 0.010744400141365127,
+                  "lift": 0.5299182443228135,
+                  "up_only": 32,
+                  "down_only": 8,
+                  "dual": 1,
+                  "direction_n": 2263,
+                  "direction_correct_event": 15,
+                  "coverage": 922434
+                },
+                "一致方向突破": {
+                  "n": 75520,
+                  "hits": 1797,
+                  "precision": 0.02379502118644068,
+                  "recall": 0.18131369185753204,
+                  "base": 0.010744400141365127,
+                  "lift": 2.2146439888097285,
+                  "up_only": 914,
+                  "down_only": 829,
+                  "dual": 54,
+                  "direction_n": 75520,
+                  "direction_correct_event": 874,
+                  "coverage": 922434
+                },
+                "相對BTC偏離≥2%": {
+                  "n": 32202,
+                  "hits": 3511,
+                  "precision": 0.10903049500031053,
+                  "recall": 0.3542528503682777,
+                  "base": 0.010744400141365127,
+                  "lift": 10.147657716185698,
+                  "up_only": 1949,
+                  "down_only": 1428,
+                  "dual": 134,
+                  "direction_n": 10818,
+                  "direction_correct_event": 612,
+                  "coverage": 922434
+                },
+                "高分≥50": {
+                  "n": 28259,
+                  "hits": 1742,
+                  "precision": 0.061644077992851834,
+                  "recall": 0.17576430229038442,
+                  "base": 0.010744400141365127,
+                  "lift": 5.737321505323205,
+                  "up_only": 1035,
+                  "down_only": 636,
+                  "dual": 71,
+                  "direction_n": 19170,
+                  "direction_correct_event": 514,
+                  "coverage": 922434
+                },
+                "高分≥60": {
+                  "n": 14346,
+                  "hits": 1018,
+                  "precision": 0.07096054649379618,
+                  "recall": 0.10271415598829584,
+                  "base": 0.010744400141365127,
+                  "lift": 6.604421425129491,
+                  "up_only": 579,
+                  "down_only": 383,
+                  "dual": 56,
+                  "direction_n": 12294,
+                  "direction_correct_event": 410,
+                  "coverage": 922434
+                },
+                "高分≥70": {
+                  "n": 7197,
+                  "hits": 480,
+                  "precision": 0.06669445602334306,
+                  "recall": 0.048431036222379174,
+                  "base": 0.010744400141365127,
+                  "lift": 6.207368968563862,
+                  "up_only": 286,
+                  "down_only": 161,
+                  "dual": 33,
+                  "direction_n": 6964,
+                  "direction_correct_event": 292,
+                  "coverage": 922434
+                },
+                "高分≥60且嚴格未異動": {
+                  "n": 10923,
+                  "hits": 191,
+                  "precision": 0.01748603863407489,
+                  "recall": 0.019271516496821715,
+                  "base": 0.010744400141365127,
+                  "lift": 1.6274560146689776,
+                  "up_only": 156,
+                  "down_only": 33,
+                  "dual": 2,
+                  "direction_n": 10105,
+                  "direction_correct_event": 143,
+                  "coverage": 922434
+                },
+                "主動買賣失衡≥0.35": {
+                  "n": 196469,
+                  "hits": 560,
+                  "precision": 0.002850322442726333,
+                  "recall": 0.056502875592775705,
+                  "base": 0.010744400141365127,
+                  "lift": 0.26528446495145014,
+                  "up_only": 394,
+                  "down_only": 162,
+                  "dual": 4,
+                  "direction_n": 18734,
+                  "direction_correct_event": 48,
+                  "coverage": 922434
+                },
+                "失衡≥0.35且量比≥2": {
+                  "n": 35759,
+                  "hits": 160,
+                  "precision": 0.004474398053636847,
+                  "recall": 0.016143678740793057,
+                  "base": 0.010744400141365127,
+                  "lift": 0.41644000546952387,
+                  "up_only": 119,
+                  "down_only": 40,
+                  "dual": 1,
+                  "direction_n": 9194,
+                  "direction_correct_event": 27,
+                  "coverage": 922434
+                },
+                "成交筆數比≥2": {
+                  "n": 114931,
+                  "hits": 3896,
+                  "precision": 0.03389860002958297,
+                  "recall": 0.393098577338311,
+                  "base": 0.010744400141365127,
+                  "lift": 3.1550016365339864,
+                  "up_only": 2368,
+                  "down_only": 1405,
+                  "dual": 123,
+                  "direction_n": 28677,
+                  "direction_correct_event": 625,
+                  "coverage": 922434
+                },
+                "已結算等值8h費率絕對值≥0.08%": {
+                  "n": 20676,
+                  "hits": 1475,
+                  "precision": 0.07133875024182627,
+                  "recall": 0.14886960032297133,
+                  "base": 0.010741322544310124,
+                  "lift": 6.641523885679769,
+                  "up_only": 853,
+                  "down_only": 589,
+                  "dual": 33,
+                  "direction_n": 1732,
+                  "direction_correct_event": 90,
+                  "coverage": 922419
+                },
+                "OI一小時增減絕對值≥5%且量比≥2": {
+                  "coverage": 0,
+                  "n": 0,
+                  "hits": 0,
+                  "precision": null,
+                  "base": null
+                }
+              }
+            },
+            "validation": {
+              "n": 920192,
+              "symbols": 158,
+              "baseline": {
+                "n": 920192,
+                "hits": 11346,
+                "precision": 0.012330035470858257,
+                "recall": 1.0,
+                "base": 0.012330035470858257,
+                "lift": 1.0,
+                "up_only": 7363,
+                "down_only": 3867,
+                "dual": 116,
+                "direction_n": 85173,
+                "direction_correct_event": 995
+              },
+              "rules": {
+                "全部樣本": {
+                  "n": 920192,
+                  "hits": 11346,
+                  "precision": 0.012330035470858257,
+                  "recall": 1.0,
+                  "base": 0.012330035470858257,
+                  "lift": 1.0,
+                  "up_only": 7363,
+                  "down_only": 3867,
+                  "dual": 116,
+                  "direction_n": 85173,
+                  "direction_correct_event": 995,
+                  "coverage": 920192
+                },
+                "嚴格未異動母體（補充比較）": {
+                  "n": 900797,
+                  "hits": 8447,
+                  "precision": 0.009377251478413005,
+                  "recall": 0.7444914507315353,
+                  "base": 0.012330035470858257,
+                  "lift": 0.7605210463973047,
+                  "up_only": 5678,
+                  "down_only": 2732,
+                  "dual": 37,
+                  "direction_n": 80108,
+                  "direction_correct_event": 611,
+                  "coverage": 920192
+                },
+                "量比≥2": {
+                  "n": 163889,
+                  "hits": 4604,
+                  "precision": 0.0280921843442818,
+                  "recall": 0.4057817733121805,
+                  "base": 0.012330035470858257,
+                  "lift": 2.278353895305249,
+                  "up_only": 2994,
+                  "down_only": 1528,
+                  "dual": 82,
+                  "direction_n": 41229,
+                  "direction_correct_event": 741,
+                  "coverage": 920192
+                },
+                "量比≥3": {
+                  "n": 83009,
+                  "hits": 3333,
+                  "precision": 0.040152272645134865,
+                  "recall": 0.29375991538868323,
+                  "base": 0.012330035470858257,
+                  "lift": 3.2564604327403437,
+                  "up_only": 2158,
+                  "down_only": 1100,
+                  "dual": 75,
+                  "direction_n": 26157,
+                  "direction_correct_event": 603,
+                  "coverage": 920192
+                },
+                "振幅比≥2": {
+                  "n": 90442,
+                  "hits": 3033,
+                  "precision": 0.03353530439397625,
+                  "recall": 0.2673188789000529,
+                  "base": 0.012330035470858257,
+                  "lift": 2.7198059951438207,
+                  "up_only": 1945,
+                  "down_only": 1015,
+                  "dual": 73,
+                  "direction_n": 28124,
+                  "direction_correct_event": 613,
+                  "coverage": 920192
+                },
+                "壓縮≤0.65且量比≥1.8": {
+                  "n": 5796,
+                  "hits": 74,
+                  "precision": 0.012767425810904072,
+                  "recall": 0.006522122333862154,
+                  "base": 0.012330035470858257,
+                  "lift": 1.0354735670533615,
+                  "up_only": 53,
+                  "down_only": 18,
+                  "dual": 3,
+                  "direction_n": 2150,
+                  "direction_correct_event": 21,
+                  "coverage": 920192
+                },
+                "一致方向突破": {
+                  "n": 85173,
+                  "hits": 1527,
+                  "precision": 0.017928216688387164,
+                  "recall": 0.13458487572712852,
+                  "base": 0.012330035470858257,
+                  "lift": 1.4540279896809765,
+                  "up_only": 1031,
+                  "down_only": 466,
+                  "dual": 30,
+                  "direction_n": 85173,
+                  "direction_correct_event": 995,
+                  "coverage": 920192
+                },
+                "相對BTC偏離≥2%": {
+                  "n": 40686,
+                  "hits": 3218,
+                  "precision": 0.07909354569139261,
+                  "recall": 0.28362418473470824,
+                  "base": 0.012330035470858257,
+                  "lift": 6.414705446576233,
+                  "up_only": 2063,
+                  "down_only": 1084,
+                  "dual": 71,
+                  "direction_n": 14577,
+                  "direction_correct_event": 611,
+                  "coverage": 920192
+                },
+                "高分≥50": {
+                  "n": 27647,
+                  "hits": 1766,
+                  "precision": 0.06387673165262053,
+                  "recall": 0.15564956812973735,
+                  "base": 0.012330035470858257,
+                  "lift": 5.18057971557273,
+                  "up_only": 1102,
+                  "down_only": 602,
+                  "dual": 62,
+                  "direction_n": 19365,
+                  "direction_correct_event": 548,
+                  "coverage": 920192
+                },
+                "高分≥60": {
+                  "n": 14301,
+                  "hits": 1094,
+                  "precision": 0.07649814698272848,
+                  "recall": 0.09642164639520535,
+                  "base": 0.012330035470858257,
+                  "lift": 6.204211428550228,
+                  "up_only": 665,
+                  "down_only": 381,
+                  "dual": 48,
+                  "direction_n": 12308,
+                  "direction_correct_event": 445,
+                  "coverage": 920192
+                },
+                "高分≥70": {
+                  "n": 7420,
+                  "hits": 542,
+                  "precision": 0.07304582210242587,
+                  "recall": 0.047770139256125506,
+                  "base": 0.012330035470858257,
+                  "lift": 5.924218326465315,
+                  "up_only": 330,
+                  "down_only": 191,
+                  "dual": 21,
+                  "direction_n": 7308,
+                  "direction_correct_event": 333,
+                  "coverage": 920192
+                },
+                "高分≥60且嚴格未異動": {
+                  "n": 8902,
+                  "hits": 180,
+                  "precision": 0.02022017524151876,
+                  "recall": 0.015864621893178214,
+                  "base": 0.012330035470858257,
+                  "lift": 1.6399121713241345,
+                  "up_only": 136,
+                  "down_only": 42,
+                  "dual": 2,
+                  "direction_n": 8492,
+                  "direction_correct_event": 134,
+                  "coverage": 920192
+                },
+                "主動買賣失衡≥0.35": {
+                  "n": 156387,
+                  "hits": 807,
+                  "precision": 0.005160275470467494,
+                  "recall": 0.07112638815441566,
+                  "base": 0.012330035470858257,
+                  "lift": 0.41851262169226366,
+                  "up_only": 540,
+                  "down_only": 265,
+                  "dual": 2,
+                  "direction_n": 18182,
+                  "direction_correct_event": 87,
+                  "coverage": 920192
+                },
+                "失衡≥0.35且量比≥2": {
+                  "n": 29564,
+                  "hits": 256,
+                  "precision": 0.008659180083885807,
+                  "recall": 0.022563017803631236,
+                  "base": 0.012330035470858257,
+                  "lift": 0.7022834690420455,
+                  "up_only": 168,
+                  "down_only": 88,
+                  "dual": 0,
+                  "direction_n": 8200,
+                  "direction_correct_event": 48,
+                  "coverage": 920192
+                },
+                "成交筆數比≥2": {
+                  "n": 110290,
+                  "hits": 4037,
+                  "precision": 0.03660349986399492,
+                  "recall": 0.35580821434866916,
+                  "base": 0.012330035470858257,
+                  "lift": 2.968645138978425,
+                  "up_only": 2624,
+                  "down_only": 1333,
+                  "dual": 80,
+                  "direction_n": 29170,
+                  "direction_correct_event": 675,
+                  "coverage": 920192
+                },
+                "已結算等值8h費率絕對值≥0.08%": {
+                  "n": 13748,
+                  "hits": 1538,
+                  "precision": 0.11187081757346523,
+                  "recall": 0.13555438039837828,
+                  "base": 0.012330424066170884,
+                  "lift": 9.072746969050986,
+                  "up_only": 1055,
+                  "down_only": 446,
+                  "dual": 37,
+                  "direction_n": 1151,
+                  "direction_correct_event": 82,
+                  "coverage": 920163
+                },
+                "OI一小時增減絕對值≥5%且量比≥2": {
+                  "coverage": 0,
+                  "n": 0,
+                  "hits": 0,
+                  "precision": null,
+                  "base": null
+                }
+              }
+            },
+            "test": {
+              "n": 449984,
+              "symbols": 158,
+              "baseline": {
+                "n": 449984,
+                "hits": 4287,
+                "precision": 0.009527005404636609,
+                "recall": 1.0,
+                "base": 0.009527005404636609,
+                "lift": 1.0,
+                "up_only": 2584,
+                "down_only": 1602,
+                "dual": 101,
+                "direction_n": 38856,
+                "direction_correct_event": 363
+              },
+              "rules": {
+                "全部樣本": {
+                  "n": 449984,
+                  "hits": 4287,
+                  "precision": 0.009527005404636609,
+                  "recall": 1.0,
+                  "base": 0.009527005404636609,
+                  "lift": 1.0,
+                  "up_only": 2584,
+                  "down_only": 1602,
+                  "dual": 101,
+                  "direction_n": 38856,
+                  "direction_correct_event": 363,
+                  "coverage": 449984
+                },
+                "嚴格未異動母體（補充比較）": {
+                  "n": 441138,
+                  "hits": 2476,
+                  "precision": 0.0056127560989984995,
+                  "recall": 0.5775600653137392,
+                  "base": 0.009527005404636609,
+                  "lift": 0.589141693597327,
+                  "up_only": 1645,
+                  "down_only": 823,
+                  "dual": 8,
+                  "direction_n": 36396,
+                  "direction_correct_event": 188,
+                  "coverage": 449984
+                },
+                "量比≥2": {
+                  "n": 78248,
+                  "hits": 1827,
+                  "precision": 0.0233488395869543,
+                  "recall": 0.42617214835549333,
+                  "base": 0.009527005404636609,
+                  "lift": 2.4508057459053054,
+                  "up_only": 1061,
+                  "down_only": 703,
+                  "dual": 63,
+                  "direction_n": 17895,
+                  "direction_correct_event": 260,
+                  "coverage": 449984
+                },
+                "量比≥3": {
+                  "n": 38525,
+                  "hits": 1396,
+                  "precision": 0.036236210253082414,
+                  "recall": 0.3256356426405412,
+                  "base": 0.009527005404636609,
+                  "lift": 3.803525737000942,
+                  "up_only": 795,
+                  "down_only": 543,
+                  "dual": 58,
+                  "direction_n": 11330,
+                  "direction_correct_event": 213,
+                  "coverage": 449984
+                },
+                "振幅比≥2": {
+                  "n": 44497,
+                  "hits": 1304,
+                  "precision": 0.029305346427849068,
+                  "recall": 0.3041754140424539,
+                  "base": 0.009527005404636609,
+                  "lift": 3.0760291595496234,
+                  "up_only": 746,
+                  "down_only": 507,
+                  "dual": 51,
+                  "direction_n": 12610,
+                  "direction_correct_event": 214,
+                  "coverage": 449984
+                },
+                "壓縮≤0.65且量比≥1.8": {
+                  "n": 2288,
+                  "hits": 22,
+                  "precision": 0.009615384615384616,
+                  "recall": 0.0051317937951947746,
+                  "base": 0.009527005404636609,
+                  "lift": 1.009276704168237,
+                  "up_only": 8,
+                  "down_only": 14,
+                  "dual": 0,
+                  "direction_n": 781,
+                  "direction_correct_event": 8,
+                  "coverage": 449984
+                },
+                "一致方向突破": {
+                  "n": 38856,
+                  "hits": 607,
+                  "precision": 0.01562178299361746,
+                  "recall": 0.14159085607651037,
+                  "base": 0.009527005404636609,
+                  "lift": 1.6397369719150827,
+                  "up_only": 365,
+                  "down_only": 215,
+                  "dual": 27,
+                  "direction_n": 38856,
+                  "direction_correct_event": 363,
+                  "coverage": 449984
+                },
+                "相對BTC偏離≥2%": {
+                  "n": 13235,
+                  "hits": 1731,
+                  "precision": 0.13078957310162448,
+                  "recall": 0.40377886634009796,
+                  "base": 0.009527005404636609,
+                  "lift": 13.728298405076135,
+                  "up_only": 956,
+                  "down_only": 695,
+                  "dual": 80,
+                  "direction_n": 4186,
+                  "direction_correct_event": 260,
+                  "coverage": 449984
+                },
+                "高分≥50": {
+                  "n": 12191,
+                  "hits": 872,
+                  "precision": 0.071528176523665,
+                  "recall": 0.2034056449731747,
+                  "base": 0.009527005404636609,
+                  "lift": 7.50793911472472,
+                  "up_only": 473,
+                  "down_only": 353,
+                  "dual": 46,
+                  "direction_n": 8275,
+                  "direction_correct_event": 198,
+                  "coverage": 449984
+                },
+                "高分≥60": {
+                  "n": 6539,
+                  "hits": 560,
+                  "precision": 0.0856400061171433,
+                  "recall": 0.13062747842313974,
+                  "base": 0.009527005404636609,
+                  "lift": 8.989184164361234,
+                  "up_only": 295,
+                  "down_only": 232,
+                  "dual": 33,
+                  "direction_n": 5336,
+                  "direction_correct_event": 157,
+                  "coverage": 449984
+                },
+                "高分≥70": {
+                  "n": 3455,
+                  "hits": 212,
+                  "precision": 0.06136034732272069,
+                  "recall": 0.049451831117331466,
+                  "base": 0.009527005404636609,
+                  "lift": 6.440675187699359,
+                  "up_only": 117,
+                  "down_only": 80,
+                  "dual": 15,
+                  "direction_n": 3165,
+                  "direction_correct_event": 122,
+                  "coverage": 449984
+                },
+                "高分≥60且嚴格未異動": {
+                  "n": 4152,
+                  "hits": 49,
+                  "precision": 0.011801541425818882,
+                  "recall": 0.011429904362024726,
+                  "base": 0.009527005404636609,
+                  "lift": 1.2387461667729611,
+                  "up_only": 34,
+                  "down_only": 14,
+                  "dual": 1,
+                  "direction_n": 3576,
+                  "direction_correct_event": 39,
+                  "coverage": 449984
+                },
+                "主動買賣失衡≥0.35": {
+                  "n": 71867,
+                  "hits": 201,
+                  "precision": 0.0027968330388077976,
+                  "recall": 0.04688593421973408,
+                  "base": 0.009527005404636609,
+                  "lift": 0.29356895687774387,
+                  "up_only": 129,
+                  "down_only": 72,
+                  "dual": 0,
+                  "direction_n": 7229,
+                  "direction_correct_event": 24,
+                  "coverage": 449984
+                },
+                "失衡≥0.35且量比≥2": {
+                  "n": 12047,
+                  "hits": 61,
+                  "precision": 0.005063501286627376,
+                  "recall": 0.014229064613949148,
+                  "base": 0.009527005404636609,
+                  "lift": 0.5314892845723661,
+                  "up_only": 37,
+                  "down_only": 24,
+                  "dual": 0,
+                  "direction_n": 2969,
+                  "direction_correct_event": 13,
+                  "coverage": 449984
+                },
+                "成交筆數比≥2": {
+                  "n": 51693,
+                  "hits": 1654,
+                  "precision": 0.03199659528369412,
+                  "recall": 0.38581758805691624,
+                  "base": 0.009527005404636609,
+                  "lift": 3.358515496183302,
+                  "up_only": 955,
+                  "down_only": 638,
+                  "dual": 61,
+                  "direction_n": 12668,
+                  "direction_correct_event": 238,
+                  "coverage": 449984
+                },
+                "已結算等值8h費率絕對值≥0.08%": {
+                  "n": 14673,
+                  "hits": 1457,
+                  "precision": 0.09929803039596538,
+                  "recall": 0.34018211533971515,
+                  "base": 0.009518264266840305,
+                  "lift": 10.432367458203435,
+                  "up_only": 837,
+                  "down_only": 567,
+                  "dual": 53,
+                  "direction_n": 1267,
+                  "direction_correct_event": 92,
+                  "coverage": 449977
+                },
+                "OI一小時增減絕對值≥5%且量比≥2": {
+                  "n": 167,
+                  "hits": 35,
+                  "precision": 0.20958083832335328,
+                  "recall": 0.06306306306306306,
+                  "base": 0.005567817014446228,
+                  "lift": 37.641473809138475,
+                  "up_only": 13,
+                  "down_only": 19,
+                  "dual": 3,
+                  "direction_n": 16,
+                  "direction_correct_event": 2,
+                  "coverage": 99680
+                }
+              },
+              "diagnostics": {
+                "strict_early_dedup": {
+                  "n": 3262,
+                  "hits": 34,
+                  "precision": 0.010423053341508276,
+                  "recall": 0.007930954047119198,
+                  "base": 0.009527005404636609,
+                  "lift": 1.0940534720842687,
+                  "up_only": 22,
+                  "down_only": 11,
+                  "dual": 1,
+                  "direction_n": 2841,
+                  "direction_correct_event": 27
+                },
+                "all_high_dedup": {
+                  "n": 4015,
+                  "hits": 126,
+                  "precision": 0.03138231631382316,
+                  "recall": 0.02939118264520644,
+                  "base": 0.009527005404636609,
+                  "lift": 3.294037840951575,
+                  "up_only": 69,
+                  "down_only": 52,
+                  "dual": 5,
+                  "direction_n": 3530,
+                  "direction_correct_event": 65
+                },
+                "strict_early_block_ci": [
+                  0.006726017194705554,
+                  0.011697222057769095,
+                  0.018848465174892706
+                ],
+                "top3_hits": 12,
+                "without_top3": {
+                  "n": 4079,
+                  "hits": 37,
+                  "precision": 0.009070850698700662,
+                  "recall": 0.009208561473369835,
+                  "base": 0.009102029720913375,
+                  "lift": 0.9965744978681981,
+                  "up_only": 22,
+                  "down_only": 14,
+                  "dual": 1,
+                  "direction_n": 3510,
+                  "direction_correct_event": 28
+                },
+                "regimes": {
+                  "BTC_up": {
+                    "n": 27176,
+                    "stat": {
+                      "n": 391,
+                      "hits": 1,
+                      "precision": 0.0025575447570332483,
+                      "recall": 0.004761904761904762,
+                      "base": 0.007727406535178098,
+                      "lift": 0.3309706491292169,
+                      "up_only": 0,
+                      "down_only": 1,
+                      "dual": 0,
+                      "direction_n": 236,
+                      "direction_correct_event": 1
+                    }
+                  },
+                  "BTC_down": {
+                    "n": 81528,
+                    "stat": {
+                      "n": 1194,
+                      "hits": 14,
+                      "precision": 0.011725293132328308,
+                      "recall": 0.014329580348004094,
+                      "base": 0.011983612991855559,
+                      "lift": 0.9784439083853247,
+                      "up_only": 9,
+                      "down_only": 5,
+                      "dual": 0,
+                      "direction_n": 1081,
+                      "direction_correct_event": 11
+                    }
+                  },
+                  "BTC_range": {
+                    "n": 341280,
+                    "stat": {
+                      "n": 2567,
+                      "hits": 34,
+                      "precision": 0.013245033112582781,
+                      "recall": 0.01096774193548387,
+                      "base": 0.009083450539146741,
+                      "lift": 1.4581499679555652,
+                      "up_only": 25,
+                      "down_only": 8,
+                      "dual": 1,
+                      "direction_n": 2259,
+                      "direction_correct_event": 27
+                    }
+                  }
+                },
+                "secondary_threshold": 8,
+                "secondary": {
+                  "n": 4152,
+                  "hits": 98,
+                  "precision": 0.023603082851637765,
+                  "recall": 0.011429904362024726,
+                  "base": 0.019054010809273218,
+                  "lift": 1.2387461667729611,
+                  "up_only": 55,
+                  "down_only": 42,
+                  "dual": 1,
+                  "direction_n": 3576,
+                  "direction_correct_event": 76
+                },
+                "paper": {
+                  "n": 2892,
+                  "gross_mean_pct": -0.13444766402244568,
+                  "cost_tiers": [
+                    {
+                      "round_trip_cost_pct": 0.2,
+                      "mean_pct": -0.3344476819038391,
+                      "positive_pct": 37.136929460580916,
+                      "delay_15m_mean_pct": -0.31204020977020264
+                    },
+                    {
+                      "round_trip_cost_pct": 0.4,
+                      "mean_pct": -0.5344476699829102,
+                      "positive_pct": 32.53803596127248,
+                      "delay_15m_mean_pct": -0.5120401978492737
+                    },
+                    {
+                      "round_trip_cost_pct": 0.6,
+                      "mean_pct": -0.7344476580619812,
+                      "positive_pct": 29.495159059474414,
+                      "delay_15m_mean_pct": -0.7120401859283447
+                    }
+                  ],
+                  "limitations": "Non-overlap per symbol only; gross close return minus assumed fee/slippage; excludes funding/borrow/depth/portfolio margin and fills. Not full strategy backtest."
+                }
+              }
+            }
+          }
+        }
+      },
+      "models": {
+        "1h": {
+          "common": {
+            "status": "evaluated",
+            "converged": true,
+            "train_n": 910411,
+            "train_events": 5241,
+            "validation_n": 904547,
+            "test_n": 444907,
+            "test_events": 3657,
+            "test_signal_n": 3236,
+            "test_hits": 244,
+            "precision": 0.0754017305315204,
+            "recall": 0.06672135630298058,
+            "base_rate": 0.008219695352062342,
+            "average_precision": 0.02859439777020239,
+            "brier": 0.008091920139010833,
+            "roc_auc": 0.6757143986347732,
+            "dedup_n": 1964,
+            "dedup_hits": 160,
+            "by_day_95ci": [
+              0.06087371520916624,
+              0.07554760587850254,
+              0.09097175543635513
+            ],
+            "features": [
+              "logvol",
+              "range",
+              "compression",
+              "rel",
+              "breakout",
+              "absret",
+              "liq",
+              "market"
+            ],
+            "note": "Unseen historical November with prior December pilot knowledge; prediction scores not prospective calibrated odds."
+          },
+          "extended": {
+            "status": "evaluated",
+            "converged": true,
+            "train_n": 910411,
+            "train_events": 5241,
+            "validation_n": 904519,
+            "test_n": 444900,
+            "test_events": 3655,
+            "test_signal_n": 4253,
+            "test_hits": 346,
+            "precision": 0.08135433811427228,
+            "recall": 0.09466484268125855,
+            "base_rate": 0.008215329287480333,
+            "average_precision": 0.03581185761632301,
+            "brier": 0.008088318817582759,
+            "roc_auc": 0.6913523042056459,
+            "dedup_n": 2264,
+            "dedup_hits": 189,
+            "by_day_95ci": [
+              0.06803638078680156,
+              0.08146897421200072,
+              0.09725858073261041
+            ],
+            "features": [
+              "logvol",
+              "range",
+              "compression",
+              "rel",
+              "breakout",
+              "absret",
+              "liq",
+              "market",
+              "imb",
+              "trades",
+              "fund"
+            ],
+            "note": "Unseen historical November with prior December pilot knowledge; prediction scores not prospective calibrated odds."
+          }
+        },
+        "4h": {
+          "common": {
+            "status": "evaluated",
+            "converged": true,
+            "train_n": 908532,
+            "train_events": 6801,
+            "validation_n": 900797,
+            "test_n": 441138,
+            "test_events": 2476,
+            "test_signal_n": 5155,
+            "test_hits": 197,
+            "precision": 0.038215324927255094,
+            "recall": 0.0795638126009693,
+            "base_rate": 0.0056127560989984995,
+            "average_precision": 0.018054554764956127,
+            "brier": 0.005650071521052896,
+            "roc_auc": 0.7121682844061075,
+            "dedup_n": 1857,
+            "dedup_hits": 82,
+            "by_day_95ci": [
+              0.028206038544248,
+              0.038323187635792025,
+              0.054825542704323924
+            ],
+            "features": [
+              "logvol",
+              "range",
+              "compression",
+              "rel",
+              "breakout",
+              "absret",
+              "liq",
+              "market"
+            ],
+            "note": "Unseen historical November with prior December pilot knowledge; prediction scores not prospective calibrated odds."
+          },
+          "extended": {
+            "status": "evaluated",
+            "converged": true,
+            "train_n": 908532,
+            "train_events": 6801,
+            "validation_n": 900769,
+            "test_n": 441131,
+            "test_events": 2472,
+            "test_signal_n": 6494,
+            "test_hits": 290,
+            "precision": 0.044656606097936556,
+            "recall": 0.11731391585760517,
+            "base_rate": 0.005603777562674126,
+            "average_precision": 0.02332461376275741,
+            "brier": 0.005711910242599263,
+            "roc_auc": 0.7305539499461993,
+            "dedup_n": 1990,
+            "dedup_hits": 98,
+            "by_day_95ci": [
+              0.03416878434751444,
+              0.04494227174442028,
+              0.0619245594084255
+            ],
+            "features": [
+              "logvol",
+              "range",
+              "compression",
+              "rel",
+              "breakout",
+              "absret",
+              "liq",
+              "market",
+              "imb",
+              "trades",
+              "fund"
+            ],
+            "note": "Unseen historical November with prior December pilot knowledge; prediction scores not prospective calibrated odds."
+          }
+        }
+      }
+    }
+  ],
+  "license": "Non-commercial educational aggregate analysis. Binance Vision attribution under CC BY-NC-SA 4.0 and Binance Vision Dataset Terms 2026-12-21; not raw market data or model weights. OKX private research derived aggregate non-reconstructable statistics only. No sales, signals service or trading execution.",
+  "source_urls": [
+    "https://github.com/binance/binance-public-data",
+    "https://github.com/binance/binance-public-data/blob/master/TERMS_AND_CONDITIONS.md",
+    "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "https://www.okx.com/docs-v5/en/"
+  ],
+  "cross_venue": {
+    "source": "OKX/Binance same ticker perps, common closed-bar features; 2026 November UTC; unverified token identity, median price ratio heuristic only; survivor bias and overlapping labels",
+    "symbols": 92,
+    "samples": 258612,
+    "excluded_n": 0,
+    "okx_event_rate": 0.011364515181043417,
+    "binance_event_rate": 0.01160812336627844,
+    "both_events": 2875,
+    "okx_events": 2939,
+    "binance_events": 3002,
+    "same_side_events": 2818,
+    "single": {
+      "stat": {
+        "n": 2664,
+        "hits": 78,
+        "precision": 0.02927927927927928,
+        "recall": 0.026539639333106498,
+        "base": 0.011364515181043417,
+        "lift": 2.5763773300350366,
+        "up_only": 17,
+        "down_only": 60,
+        "dual": 1,
+        "direction_n": 2336,
+        "direction_correct_event": 67
+      },
+      "dedup": {
+        "n": 2328,
+        "hits": 60,
+        "precision": 0.02577319587628866,
+        "recall": 0.02041510717931269,
+        "base": 0.011364515181043417,
+        "lift": 2.267865849594679,
+        "up_only": 13,
+        "down_only": 46,
+        "dual": 1,
+        "direction_n": 2062,
+        "direction_correct_event": 50
+      },
+      "CI": [
+        0.010827746399965602,
+        0.028806514249921703,
+        0.05962910164745541
+      ]
+    },
+    "both": {
+      "stat": {
+        "n": 2107,
+        "hits": 61,
+        "precision": 0.02895111532985287,
+        "recall": 0.02075535896563457,
+        "base": 0.011364515181043417,
+        "lift": 2.5475011356529125,
+        "up_only": 12,
+        "down_only": 48,
+        "dual": 1,
+        "direction_n": 1844,
+        "direction_correct_event": 52
+      },
+      "dedup": {
+        "n": 1867,
+        "hits": 50,
+        "precision": 0.02678093197643278,
+        "recall": 0.01701258931609391,
+        "base": 0.011364515181043417,
+        "lift": 2.3565397687271976,
+        "up_only": 10,
+        "down_only": 39,
+        "dual": 1,
+        "direction_n": 1657,
+        "direction_correct_event": 42
+      },
+      "CI": [
+        0.010032133410481071,
+        0.028210418781369075,
+        0.06101164001249904
+      ]
+    },
+    "lagged_cross": {
+      "stat": {
+        "n": 219,
+        "hits": 14,
+        "precision": 0.0639269406392694,
+        "recall": 0.004763525008506295,
+        "base": 0.011364515181043417,
+        "lift": 5.625135751140776,
+        "up_only": 2,
+        "down_only": 12,
+        "dual": 0,
+        "direction_n": 165,
+        "direction_correct_event": 13
+      },
+      "dedup": {
+        "n": 198,
+        "hits": 13,
+        "precision": 0.06565656565656566,
+        "recall": 0.004423273222184417,
+        "base": 0.011364515181043417,
+        "lift": 5.77733098250281,
+        "up_only": 1,
+        "down_only": 12,
+        "dual": 0,
+        "direction_n": 153,
+        "direction_correct_event": 13
+      },
+      "CI": [
+        0.005100752422180993,
+        0.05927389840433318,
+        0.17832939680232557
+      ]
+    }
+  },
+  "prospective": {
+    "planned_cohorts_per_provider": 4,
+    "planned_cutoffs_utc": [
+      "2026-12-30 16:45:00+00:00",
+      "2026-12-30 18:45:00+00:00",
+      "2026-12-30 20:45:00+00:00",
+      "2026-12-30T17:15:00+00:00"
+    ],
+    "entry_delay_minutes": 15,
+    "horizons_minutes": [
+      60,
+      240
+    ],
+    "results": [
+      {
+        "provider": "binance",
+        "cutoff": 1798650900000,
+        "entry": 1798651800000,
+        "expected": 158,
+        "frozen": 158,
+        "complete": 158,
+        "horizons": {
+          "4": {
+            "baseline": {
+              "n": 158,
+              "hits": 2,
+              "event_rate": 0.012658227848101266,
+              "direction_n": 43,
+              "mean_net_pct_assumed_0.2": 0.715959951819616
+            },
+            "high": {
+              "n": 4,
+              "hits": 0,
+              "event_rate": 0.0,
+              "direction_n": 3,
+              "mean_net_pct_assumed_0.2": -0.12814030319155567
+            },
+            "strict_early": {
+              "n": 3,
+              "hits": 0,
+              "event_rate": 0.0,
+              "direction_n": 3,
+              "mean_net_pct_assumed_0.2": -0.12814030319155567
+            }
+          },
+          "16": {
+            "baseline": {
+              "n": 158,
+              "hits": 0,
+              "event_rate": 0.0,
+              "direction_n": 43,
+              "mean_net_pct_assumed_0.2": 0.7493457005365229
+            },
+            "high": {
+              "n": 4,
+              "hits": 0,
+              "event_rate": 0.0,
+              "direction_n": 3,
+              "mean_net_pct_assumed_0.2": -1.9645317394322848
+            },
+            "strict_early": {
+              "n": 3,
+              "hits": 0,
+              "event_rate": 0.0,
+              "direction_n": 3,
+              "mean_net_pct_assumed_0.2": -1.9645317394322848
+            }
+          }
+        }
+      },
+      {
+        "provider": "binance",
+        "cutoff": 1798656300000,
+        "entry": 1798657200000,
+        "expected": 158,
+        "frozen": 158,
+        "complete": 158,
+        "horizons": {
+          "4": {
+            "baseline": {
+              "n": 158,
+              "hits": 1,
+              "event_rate": 0.006329113924050633,
+              "direction_n": 2,
+              "mean_net_pct_assumed_0.2": -0.44034656581689574
+            },
+            "high": {
+              "n": 0,
+              "hits": 0,
+              "event_rate": null,
+              "direction_n": 0,
+              "mean_net_pct_assumed_0.2": null
+            },
+            "strict_early": {
+              "n": 0,
+              "hits": 0,
+              "event_rate": null,
+              "direction_n": 0,
+              "mean_net_pct_assumed_0.2": null
+            }
+          },
+          "16": {
+            "baseline": {
+              "n": 158,
+              "hits": 0,
+              "event_rate": 0.0,
+              "direction_n": 2,
+              "mean_net_pct_assumed_0.2": -1.27005874806545
+            },
+            "high": {
+              "n": 0,
+              "hits": 0,
+              "event_rate": null,
+              "direction_n": 0,
+              "mean_net_pct_assumed_0.2": null
+            },
+            "strict_early": {
+              "n": 0,
+              "hits": 0,
+              "event_rate": null,
+              "direction_n": 0,
+              "mean_net_pct_assumed_0.2": null
+            }
+          }
+        }
+      },
+      {
+        "provider": "binance",
+        "cutoff": 1798663500000,
+        "entry": 1798664400000,
+        "expected": 158,
+        "frozen": 158,
+        "complete": 158,
+        "horizons": {
+          "4": {
+            "baseline": {
+              "n": 158,
+              "hits": 2,
+              "event_rate": 0.012658227848101266,
+              "direction_n": 4,
+              "mean_net_pct_assumed_0.2": -0.7511950491099622
+            },
+            "high": {
+              "n": 0,
+              "hits": 0,
+              "event_rate": null,
+              "direction_n": 0,
+              "mean_net_pct_assumed_0.2": null
+            },
+            "strict_early": {
+              "n": 0,
+              "hits": 0,
+              "event_rate": null,
+              "direction_n": 0,
+              "mean_net_pct_assumed_0.2": null
+            }
+          },
+          "16": {
+            "baseline": {
+              "n": 158,
+              "hits": 4,
+              "event_rate": 0.02531645569620253,
+              "direction_n": 4,
+              "mean_net_pct_assumed_0.2": -1.5867752631914642
+            },
+            "high": {
+              "n": 0,
+              "hits": 0,
+              "event_rate": null,
+              "direction_n": 0,
+              "mean_net_pct_assumed_0.2": null
+            },
+            "strict_early": {
+              "n": 0,
+              "hits": 0,
+              "event_rate": null,
+              "direction_n": 0,
+              "mean_net_pct_assumed_0.2": null
+            }
+          }
+        }
+      },
+      {
+        "provider": "okx",
+        "cutoff": 1798650900000,
+        "entry": 1798651800000,
+        "expected": 115,
+        "frozen": 115,
+        "complete": 115,
+        "horizons": {
+          "4": {
+            "baseline": {
+              "n": 115,
+              "hits": 1,
+              "event_rate": 0.008695652173913044,
+              "direction_n": 30,
+              "mean_net_pct_assumed_0.2": 0.9402258159360108
+            },
+            "high": {
+              "n": 2,
+              "hits": 0,
+              "event_rate": 0.0,
+              "direction_n": 2,
+              "mean_net_pct_assumed_0.2": 0.029086992290628
+            },
+            "strict_early": {
+              "n": 2,
+              "hits": 0,
+              "event_rate": 0.0,
+              "direction_n": 2,
+              "mean_net_pct_assumed_0.2": 0.029086992290628
+            }
+          },
+          "16": {
+            "baseline": {
+              "n": 115,
+              "hits": 0,
+              "event_rate": 0.0,
+              "direction_n": 30,
+              "mean_net_pct_assumed_0.2": 0.7302423873849615
+            },
+            "high": {
+              "n": 2,
+              "hits": 0,
+              "event_rate": 0.0,
+              "direction_n": 2,
+              "mean_net_pct_assumed_0.2": -2.8624548736462083
+            },
+            "strict_early": {
+              "n": 2,
+              "hits": 0,
+              "event_rate": 0.0,
+              "direction_n": 2,
+              "mean_net_pct_assumed_0.2": -2.8624548736462083
+            }
+          }
+        }
+      },
+      {
+        "provider": "okx",
+        "cutoff": 1798656300000,
+        "entry": 1798657200000,
+        "expected": 115,
+        "frozen": 115,
+        "complete": 115,
+        "horizons": {
+          "4": {
+            "baseline": {
+              "n": 115,
+              "hits": 0,
+              "event_rate": 0.0,
+              "direction_n": 0,
+              "mean_net_pct_assumed_0.2": null
+            },
+            "high": {
+              "n": 0,
+              "hits": 0,
+              "event_rate": null,
+              "direction_n": 0,
+              "mean_net_pct_assumed_0.2": null
+            },
+            "strict_early": {
+              "n": 0,
+              "hits": 0,
+              "event_rate": null,
+              "direction_n": 0,
+              "mean_net_pct_assumed_0.2": null
+            }
+          },
+          "16": {
+            "baseline": {
+              "n": 115,
+              "hits": 0,
+              "event_rate": 0.0,
+              "direction_n": 0,
+              "mean_net_pct_assumed_0.2": null
+            },
+            "high": {
+              "n": 0,
+              "hits": 0,
+              "event_rate": null,
+              "direction_n": 0,
+              "mean_net_pct_assumed_0.2": null
+            },
+            "strict_early": {
+              "n": 0,
+              "hits": 0,
+              "event_rate": null,
+              "direction_n": 0,
+              "mean_net_pct_assumed_0.2": null
+            }
+          }
+        }
+      },
+      {
+        "provider": "okx",
+        "cutoff": 1798663500000,
+        "entry": 1798664400000,
+        "expected": 115,
+        "frozen": 115,
+        "complete": 115,
+        "horizons": {
+          "4": {
+            "baseline": {
+              "n": 115,
+              "hits": 1,
+              "event_rate": 0.008695652173913044,
+              "direction_n": 0,
+              "mean_net_pct_assumed_0.2": null
+            },
+            "high": {
+              "n": 0,
+              "hits": 0,
+              "event_rate": null,
+              "direction_n": 0,
+              "mean_net_pct_assumed_0.2": null
+            },
+            "strict_early": {
+              "n": 0,
+              "hits": 0,
+              "event_rate": null,
+              "direction_n": 0,
+              "mean_net_pct_assumed_0.2": null
+            }
+          },
+          "16": {
+            "baseline": {
+              "n": 115,
+              "hits": 3,
+              "event_rate": 0.02608695652173913,
+              "direction_n": 0,
+              "mean_net_pct_assumed_0.2": null
+            },
+            "high": {
+              "n": 0,
+              "hits": 0,
+              "event_rate": null,
+              "direction_n": 0,
+              "mean_net_pct_assumed_0.2": null
+            },
+            "strict_early": {
+              "n": 0,
+              "hits": 0,
+              "event_rate": null,
+              "direction_n": 0,
+              "mean_net_pct_assumed_0.2": null
+            }
+          }
+        }
+      }
+    ],
+    "note": "Predictions frozen before entry, no live trades; small non-independent sample, four-hour windows overlap. Missing cohorts/results are not substituted retrospectively."
+  },
+  "quote_watch": {
+    "snapshots": 18,
+    "valid_snapshots": 14,
+    "excluded_snapshots": 4,
+    "planned_snapshots": 19,
+    "stale_or_slow_pairs": 436,
+    "first_utc": "2026-12-30T17:15:00.000207+00:00",
+    "last_utc": "2026-12-31T01:45:00.001879+00:00",
+    "valid_pairs_observations": 1163,
+    "valid_direction_observations": 1787,
+    "gross_positive": 136,
+    "fee_net_positive": 2,
+    "snapshots_with_positive_net": 2,
+    "cost_assumptions": "0.1% fee each, 0.05% slippage each, 0.05 percentage point rebalance; at least 100U top quote; Binance spot response lacks quote timestamp, identity/transfer/fills not established"
+  }
+}
