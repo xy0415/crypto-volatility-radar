@@ -1,0 +1,121 @@
+{
+  "provider": "Binance",
+  "generatedAt": "2026-12-31T05:33:18.678Z",
+  "cutoff": 1798695000000,
+  "planned": 120,
+  "validSymbols": 120,
+  "missing": 0,
+  "unattempted": 0,
+  "halt": false,
+  "observed": 35968,
+  "aligned": 35927,
+  "first": "2026-12-27T00:45:00.000Z",
+  "last": "2026-12-30T05:00:00.000Z",
+  "stats": {
+    "early": {
+      "1h": {
+        "n": 35927,
+        "up": 208,
+        "down": 72,
+        "hit": 280,
+        "dedupN": 479,
+        "dedupHit": 1
+      },
+      "4h": {
+        "n": 35927,
+        "up": 293,
+        "down": 34,
+        "hit": 327,
+        "dedupN": 479,
+        "dedupHit": 7
+      },
+      "24h": {
+        "n": 35927,
+        "up": 826,
+        "down": 93,
+        "hit": 886,
+        "dedupN": 479,
+        "dedupHit": 13
+      }
+    },
+    "volume": {
+      "1h": {
+        "n": 6918,
+        "up": 67,
+        "down": 23,
+        "hit": 90,
+        "dedupN": 380,
+        "dedupHit": 7
+      },
+      "4h": {
+        "n": 6918,
+        "up": 87,
+        "down": 9,
+        "hit": 96,
+        "dedupN": 380,
+        "dedupHit": 6
+      },
+      "24h": {
+        "n": 6918,
+        "up": 215,
+        "down": 36,
+        "hit": 231,
+        "dedupN": 380,
+        "dedupHit": 10
+      }
+    },
+    "buildup": {
+      "1h": {
+        "n": 1094,
+        "up": 13,
+        "down": 9,
+        "hit": 22,
+        "dedupN": 186,
+        "dedupHit": 3
+      },
+      "4h": {
+        "n": 1094,
+        "up": 21,
+        "down": 5,
+        "hit": 26,
+        "dedupN": 186,
+        "dedupHit": 2
+      },
+      "24h": {
+        "n": 1094,
+        "up": 54,
+        "down": 16,
+        "hit": 69,
+        "dedupN": 186,
+        "dedupHit": 4
+      }
+    },
+    "capital": {
+      "1h": {
+        "n": 213,
+        "up": 8,
+        "down": 3,
+        "hit": 11,
+        "dedupN": 60,
+        "dedupHit": 4
+      },
+      "4h": {
+        "n": 213,
+        "up": 11,
+        "down": 3,
+        "hit": 14,
+        "dedupN": 60,
+        "dedupHit": 2
+      },
+      "24h": {
+        "n": 213,
+        "up": 22,
+        "down": 3,
+        "hit": 24,
+        "dedupN": 60,
+        "dedupHit": 5
+      }
+    }
+  },
+  "notes": "Fixed preliminary event rules; current eligible stratified sample; retrospective 500 closed 15m candles and matching OI; common complete 24h labels, paper entry two bars after close. No cost/strategy or blind test. 24h dedup each coin/group. No raw data output."
+}

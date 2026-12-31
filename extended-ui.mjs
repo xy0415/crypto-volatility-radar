@@ -44,3 +44,24 @@ load();
   panel.append(body);root.replaceChildren(panel);
  }catch{root.replaceChildren(e('div','雙分數研究暫不可用；不顯示虛構結果。','notice'))}
 })();
+
+
+// Preliminary capital-event retrospective. Separate from forward ledger and V3 ranks.
+(async()=>{
+ const root=$('capital-research');if(!root)return;
+ try{
+  const res=await fetch('./capital-pilot.json',{cache:'no-store'});if(!res.ok)throw Error();
+  const d=await res.json(),panel=e('div',undefined,'panel'),head=e('div',undefined,'panel-head'),h=e('div');
+  h.append(e('h1','增倉候選・初步事件研究'),e('p','固定規則 · 120檔現存 Binance 合資格合約分層樣本 · 非盲測'));head.append(h);panel.append(head);
+  const body=e('div',undefined,'research-summary');
+  const tw=t=>new Date(t).toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false,month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
+  body.append(e('p','訊號時間（台北） '+tw(d.first)+' ～ '+tw(d.last)+'，有效標的 '+int(d.validSymbols)+'／'+int(d.planned)+'；嚴格未異動 '+int(d.observed)+' 筆，OI 與完整24h標籤 '+int(d.aligned)+' 筆。共同資料母體，每個訊號以收線後兩根15m才進入紙上觀察；24h 去重仍非獨立市場樣本。'));
+  const tbl=e('table',undefined,'research-table'),thead=e('thead'),tr=e('tr'),tb=e('tbody');
+  for(const name of ['規則','1h ≥5%','4h ≥10%','24h ≥20%','24h去重命中率'])tr.append(e('th',name));thead.append(tr);
+  for(const [k,name] of [['early','未異動全部'],['volume','量比≥2'],['buildup','蓄勢≥60'],['capital','增倉累積候選']]){
+   const p=d.stats[k],row=e('tr');cell(row,'規則',name);for(const q of ['1h','4h','24h'])cell(row,q,int(p[q].hit)+'/'+int(p[q].n)+'（'+pct(p[q].hit/p[q].n)+'）');cell(row,'24h去重命中',int(p['24h'].dedupHit)+'/'+int(p['24h'].dedupN)+'（'+pct(p['24h'].dedupHit/p['24h'].dedupN)+'）');tb.append(row)
+  }tbl.append(thead,tb);const wrap=e('div',undefined,'table-wrap');wrap.append(tbl);
+  const g=d.stats.capital;body.append(e('p','增倉候選去重後：1h '+int(g['1h'].dedupHit)+'/'+int(g['1h'].dedupN)+'；4h '+int(g['4h'].dedupHit)+'/'+int(g['4h'].dedupN)+'；24h '+int(g['24h'].dedupHit)+'/'+int(g['24h'].dedupN)+'。表中未去重事件可能高度重疊；小樣本、只涵蓋目前合資格幣，既有研究亦曾查看相近日期。此結果只支持繼續觀察，不能當作勝率、獲利或方向預測證據。未做成本、實際成交、穩健性及樣本外交易策略檢定。'));
+  panel.append(body,wrap);root.replaceChildren(panel);
+ }catch{root.replaceChildren(e('div','增倉研究暫不可用；不顯示虛構結果。','notice'))}
+})();
