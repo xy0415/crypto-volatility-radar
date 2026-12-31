@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import {STEP,feature,netSpread} from './model.mjs';
+import {STEP,bars as parseBars,feature,netSpread} from './model.mjs';
 import {takerWindows,parseOiHistory,snapshotOi,evidence,fundingDelta} from './flow.mjs';
 import {blank,freeze,outcome,summarize,readLedger,writeLedger,MAX_RECORDS} from './ledger.mjs';
 const cutoff=120*STEP;
@@ -22,3 +22,12 @@ test('failed and missing outcomes are distinct; no outcome backfilled when close
 test('condition transitions preserve original observation and update only on later observed rows',()=>{const l=blank();freeze(l,[row()],cutoff+10000,1);const record=l.records[0],price=record.price;freeze(l,[row({t:cutoff+STEP,early:false,buildup:null,burst:10})],cutoff+STEP+10000,1);assert(record.latestCondition.includes('已大幅移動'));assert.equal(record.price,price);assert.equal(record.transitions.length,1)});
 test('storage failure visible and corrupt data protected',()=>{const storage={getItem:()=>'{',setItem:()=>{throw Error()}};assert(readLedger(storage).error);assert(writeLedger(storage,blank()));const memory=new Map(),s={getItem:k=>memory.get(k),setItem:(k,v)=>memory.set(k,v)};const l=blank();freeze(l,[row()],cutoff+2000,1);assert.equal(writeLedger(s,l),null);assert.deepEqual(readLedger(s).ledger,l)});
 test('pre-existing V3 scores unchanged',()=>{const b=Array.from({length:97},(_,i)=>({t:i*STEP,o:100,h:100.1,l:99.9,c:100,v:i>92?800:100})),m=new Map(b.map(x=>[x.t,x]));const f=feature(b,96,m);assert(f.early&&f.buildup>=60&&f.burst<60);assert(netSpread(100,100,.001,.001,.001)<0);});
+
+
+test('reject malformed candles without dropping a valid duplicate',()=>{
+ const ok=['0','100','101','99','100','1','1','100','1'];
+ const bad=[['0','100','101','99','105','1','1','100','1'],['0','100','Infinity','99','100','1','1','100','1'],['0','100','101','99','100','1','1',null,'1'],['1','100','101','99','100','1','1','100','1']];
+ for(const row of bad)assert.equal(parseBars([row]).length,0);
+ assert.equal(parseBars([ok,...bad])[0].c,100);
+ assert.equal(parseBars([ok]).length,1);
+});
