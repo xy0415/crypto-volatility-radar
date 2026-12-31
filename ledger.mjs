@@ -1,7 +1,8 @@
+import {ambush} from './ambush.mjs';
 import {STEP} from './model.mjs';
 import {evidence} from './flow.mjs';
 export const WINDOWS=[['1h',4,5],['4h',16,10],['24h',96,20]];
-export const GROUPS=['early','capital','burst','volume','mover','matched','cap_volume','cap_mover','cap_matched'];
+export const GROUPS=['early','capital','burst','volume','mover','matched','cap_volume','cap_mover','cap_matched','ambush_long','ambush_short'];
 export const MAX_RECORDS=5000;
 export const KEY='radar-prospective-v4';
 const DAY=96*STEP;
@@ -59,6 +60,7 @@ export function freeze(ledger,rows,now,target){
  for(const rs of grouped.values()){
   const picks=new Map();
   const add=(r,g)=>{if(already(last,r,g,entry))return false;const id=identity(r);if(!picks.has(id))picks.set(id,{r,groups:[]});const x=picks.get(id);if(x.groups.includes(g))return false;x.groups.push(g);last.set(id+':'+g,entry);return true};
+  for(const r of rs){const a=ambush(r);if(a.long>=60)add(r,'ambush_long');if(a.short>=60)add(r,'ambush_short')}
   const early=rs.filter(r=>r.early&&r.buildup>=60&&!already(last,r,'early',entry));
   for(const r of early)add(r,'early');
   const capital=rs.filter(r=>evidence(r).accumulation===true&&!already(last,r,'capital',entry));for(const r of capital)add(r,'capital');for(const r of rs)if(r.burst>=60)add(r,'burst');
@@ -87,7 +89,7 @@ export function freeze(ledger,rows,now,target){
   for(const {r,groups} of picks.values()){
    if(ledger.records.length>=MAX_RECORDS){ledger.skipped++;continue}
    const e=evidence(r);
-   ledger.records.push({venue:r.venue,id:r.id,sym:r.sym,t:r.t,observedAt:now,entry,price:r.price,groups,buildup:clean(r.buildup),burst:clean(r.burst),volume:clean(r.volume),oi1h:clean(r.flow?.oi?.deltas['1h']),oiFloat:clean(e.oiFloat),funding8h:clean(e.funding),fundingChange1h:clean(r.flow?.fundingChange1h),direction:e.direction,ret:clean(r.ret),volatility:clean(e.volatility),outcomes:{}});
+   ledger.records.push({venue:r.venue,id:r.id,sym:r.sym,t:r.t,observedAt:now,entry,price:r.price,groups,buildup:clean(r.buildup),burst:clean(r.burst),volume:clean(r.volume),oi1h:clean(r.flow?.oi?.deltas['1h']),oiFloat:clean(e.oiFloat),funding8h:clean(e.funding),fundingChange1h:clean(r.flow?.fundingChange1h),direction:e.direction,ambushLong:clean(ambush(r).long),ambushShort:clean(ambush(r).short),ambushCoverage:ambush(r).coverage,ret:clean(r.ret),volatility:clean(e.volatility),outcomes:{}});
    kept++;added++;
   }
   ledger.batches.push({venue:rs[0].venue,t:rs[0].t,observedAt:now,sampled:rs.length,target,kept});
@@ -102,6 +104,6 @@ export function summarize(ledger,venue,label){
   const done=all.filter(r=>r.outcomes[label]?.state==='done');
   const up=done.filter(r=>r.outcomes[label].upHit).length,down=done.filter(r=>r.outcomes[label].downHit).length,hit=done.filter(r=>r.outcomes[label].upHit||r.outcomes[label].downHit).length;
   const missing=all.filter(r=>r.outcomes[label]?.state==='missing').length;
-  return {g,n:all.length,done:done.length,up,down,hit,missing,pending:all.length-done.length-missing};
+  return {g,n:all.length,done:done.length,up,down,hit:g==='ambush_long'?up:g==='ambush_short'?down:hit,missing,pending:all.length-done.length-missing};
  });
 }

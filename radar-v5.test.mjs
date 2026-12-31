@@ -1,0 +1,12 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {ambush} from './ambush.mjs';import {pacer,pool,cachedClosed} from './scan-speed.mjs';
+const flow=x=>Object.fromEntries(['15m','1h','4h','24h'].map(k=>[k,{imbalance:x}]));
+const row=(x=20)=>({early:true,buildup:90,relative:x>0?3:-3,breakDirection:x>0?1:-1,tradeRatio:4,spreadPct:.02,flow:{spot:flow(x),futures:flow(x),oi:{deltas:{'15m':3,'1h':6,'4h':12},rises:4,oiFloat:5},funding:0}});
+test('symmetry and directional discrimination',()=>{const a=ambush(row()),b=ambush(row(-20));assert(a.long>=80&&a.short<30);assert.equal(a.long,b.short);assert.equal(a.short,b.long);assert.equal(a.coverage,100)});
+test('no after-move score, missing direction limited, contradictory flows penalized',()=>{assert.equal(ambush({...row(),early:false}).long,null);const r=row();delete r.flow.spot;delete r.flow.futures;assert(ambush(r).long<=49);const s=row();s.flow.spot=flow(-20);assert(ambush(s).long<ambush(row()).long);assert(ambush(s).short<ambush(row(-20)).short)});
+test('no missing data disguised as full coverage; wide spread and crowding reduce score',()=>{const r=row();delete r.flow.oi;assert(ambush(r).coverage<100);assert(ambush(r).long<=79);assert(ambush({...row(),spreadPct:.7}).long<ambush(row()).long)});
+test('same cutoff cache; new cutoff fetches; incomplete result never cached',async()=>{const m=new Map();let count=0;const run=(t,v)=>cachedClosed(m,'x',t,async()=>{count++;return v},x=>x);await run(1,1);await run(1,1);assert.equal(count,1);await run(2,1);await run(2,2);assert.equal(count,3)});
+test('paced queue respects budget and stop',async()=>{const p=pacer(2,2,60000);await Promise.all([p.wait(),p.wait()]);await assert.rejects(p.wait());p.stop();await assert.rejects(p.wait())});
+test('pool visits all once and stops on halt',async()=>{const a=[];await pool([1,2,3,4],3,async x=>a.push(x));assert.deepEqual(a.sort(),[1,2,3,4]);const b=[];await pool([1,2,3],1,async x=>b.push(x),()=>b.length>=1);assert.deepEqual(b,[1])});
+
+import {blank,freeze,summarize} from './ledger.mjs';import {STEP} from './model.mjs';
+test('directional prospective cohorts count matching direction only',()=>{const l=blank(),t=120*STEP,r={...row(),id:'XUSDT',sym:'X',venue:'binance',t,price:100,volume:3,ret:0,bars:[]};freeze(l,[r],t+2000,1);const x=l.records.find(x=>x.groups.includes('ambush_long'));assert(x);x.outcomes['1h']={state:'done',upHit:false,downHit:true};assert.equal(summarize(l,'all','1h').find(x=>x.g==='ambush_long').hit,0);});
