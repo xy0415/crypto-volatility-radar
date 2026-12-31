@@ -1,7 +1,12 @@
 export const STEP=900000;
 export const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 export function median(xs){if(!xs.length)return null;const z=[...xs].sort((a,b)=>a-b);return z.length%2?z[z.length>>1]:(z[z.length/2-1]+z[z.length/2])/2}
-export function bars(rows){return [...new Map(rows.filter(r=>r[8]==='1').map(r=>[+r[0],{t:+r[0],o:+r[1],h:+r[2],l:+r[3],c:+r[4],v:+r[7]}])).values()].filter(r=>r.o>0&&r.c>0&&r.h>=r.l&&r.l>0&&r.v>=0).sort((a,b)=>a.t-b.t)}
+export function bars(rows){
+ const parse=x=>x==null||x===''||typeof x==='boolean'?NaN:Number(x);
+ const valid=r=>Number.isSafeInteger(r.t)&&r.t>=0&&r.t%STEP===0&&[r.o,r.h,r.l,r.c,r.v].every(Number.isFinite)&&r.l>0&&r.h>=Math.max(r.o,r.c,r.l)&&r.l<=Math.min(r.o,r.c)&&r.v>=0;
+ const mapped=(Array.isArray(rows)?rows:[]).filter(r=>Array.isArray(r)&&r[8]==='1').map(r=>({t:parse(r[0]),o:parse(r[1]),h:parse(r[2]),l:parse(r[3]),c:parse(r[4]),v:parse(r[7])})).filter(valid);
+ return [...new Map(mapped.map(r=>[r.t,r])).values()].sort((a,b)=>a.t-b.t);
+}
 export function feature(a,i,btcByTime){
  if(i<96 || a[i].t-a[i-96].t!==96*STEP) return null;
  const x=a[i],prev=a.slice(i-96,i),r=a.slice(i-20,i),short=a.slice(i-8,i),base=a.slice(i-96,i-8);
